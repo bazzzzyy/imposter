@@ -1,0 +1,1 @@
+Appearance preview is now a mini setup screen: timer switch shows accent, big logo removed.

@@ -961,14 +961,26 @@ input::placeholder,textarea::placeholder{font-family:var(--font);font-stretch:in
 .acchead{min-height:82px;box-sizing:border-box}
 
 /* v4.64 Appearance redesign: live preview, instant accent/icon */
-.prevcard{background:#000;border-radius:26px;padding:26px 22px 22px;display:flex;flex-direction:column;align-items:center;gap:20px}
-:root[data-theme="light"] .prevcard{background:#fff;box-shadow:inset 0 0 0 1px var(--sep)}
-.previcon{width:92px;height:92px;border-radius:24px;background:var(--logo-bg,#000);display:flex;align-items:center;justify-content:center;color:var(--logo-i,#ff3b30);box-shadow:inset 0 0 0 1px rgba(128,128,128,.35);transition:color .25s}
-.prevbtn{width:100%;border:0;border-radius:999px;padding:17px;background:var(--accent);color:var(--accent-contrast);font:inherit;font-size:19px;font-weight:700;cursor:pointer;transition:background .25s}
-.prevrow{width:100%;display:flex;align-items:center;justify-content:space-between;font-size:19px;font-weight:500;color:var(--label)}
-:root[data-theme="dark"] .prevrow{color:#fff}
-.prevstep{display:flex;align-items:center;gap:18px;background:var(--card2);border-radius:999px;padding:10px 20px;font-weight:700}
-.prevstep b{color:var(--accent);font-size:20px}
+/* v4.67 preview = mini setup screen, non-interactive */
+.prevcard{background:var(--bg);border-radius:26px;padding:14px 14px 12px;pointer-events:none;user-select:none;-webkit-user-select:none;box-shadow:inset 0 0 0 1px var(--sep)}
+.prevnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.prevbrand{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--label)}
+.prevbrand .mark{width:24px;height:24px;border-radius:7px;background:var(--card2);color:var(--accent);display:flex;align-items:center;justify-content:center;transition:color .25s}
+.prevgear{width:28px;height:28px;border-radius:50%;background:var(--card);color:var(--label2);display:flex;align-items:center;justify-content:center}
+.prevseg{display:flex;background:var(--seg-bg);border-radius:12px;padding:3px;margin-bottom:8px}
+.prevseg span{flex:1;text-align:center;padding:6px 0;font-size:12.5px;font-weight:600;color:var(--label2);border-radius:9px}
+.prevseg span.sel{background:var(--seg-thumb);color:var(--label)}
+.prevsum{background:var(--card);border-radius:14px;padding:9px 10px;text-align:center;font-size:11.5px;font-weight:600;color:var(--label);margin-bottom:8px;line-height:1.5}
+.prevacc{background:var(--card);border-radius:16px;padding:11px 14px;display:flex;align-items:center;gap:10px;margin-bottom:8px;min-height:52px;box-sizing:border-box}
+.prevacc h3{margin:0;font-size:16px;font-weight:700;color:var(--label);flex:1;min-width:0;white-space:nowrap}
+.prevacc .pval{color:var(--label2);font-size:12.5px;font-weight:500;white-space:nowrap}
+.prevacc .chev{color:var(--label3);display:flex;flex:none}
+.prevstep{display:flex;align-items:center;gap:12px;background:var(--fill);border-radius:999px;padding:5px 14px;font-weight:700;font-size:13px;color:var(--label)}
+.prevstep b{color:var(--accent);font-size:15px;transition:color .25s}
+.prevswitch{width:52px;height:26px;border-radius:999px;background:var(--accent);position:relative;flex:none;transition:background .25s}
+.prevswitch::after{content:"";position:absolute;top:2px;left:22px;width:28px;height:22px;border-radius:999px;background:#fff}
+.prevdock{background:var(--dock-bg);border-radius:22px;padding:6px;margin-top:2px}
+.prevbtn{width:100%;border:0;border-radius:999px;padding:11px;background:var(--accent);color:var(--accent-contrast);font:inherit;font-size:14.5px;font-weight:700;transition:background .25s}
 .accentdots{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:2px 2px 0}
 .accentdots .swatch{width:46px;height:46px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:19px}
 .accentdots .swatch .tick{opacity:0;transform:scale(.5);transition:opacity .2s,transform .25s cubic-bezier(.32,1.45,.36,1)}
@@ -1143,10 +1155,14 @@ input::placeholder,textarea::placeholder{font-family:var(--font);font-stretch:in
   <div class="sheetbody">
    <div class="micro" style="margin:2px 4px 8px">Appearance</div>
    <div class="prevcard" aria-hidden="true">
-    <div class="previcon"><svg width="52" height="52" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="2.25" fill="currentColor"/><rect x="10.13" y="10.75" width="3.74" height="9" rx=".96" fill="currentColor"/></svg></div>
-    <button class="prevbtn" tabindex="-1">Start game</button>
-    <div class="prevrow"><span>Timer</span><div class="switch on" id="prevSwitch"></div></div>
-    <div class="prevrow"><span>Players</span><span class="prevstep"><b>−</b><span id="prevPlayers">5</span><b>+</b></span></div>
+    <div class="prevnav"><span class="prevbrand"><span class="mark"><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="5.6" r="2.15" fill="currentColor"/><rect x="9.9" y="9.7" width="4.2" height="9.3" rx="1.2" fill="currentColor"/></svg></span>Imposter</span><span class="prevgear"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h11M19.5 17H20"/><circle cx="15.2" cy="7" r="2.1"/><circle cx="9.7" cy="12" r="2.1"/><circle cx="17.2" cy="17" r="2.1"/></svg></span></div>
+    <div class="prevseg"><span class="sel" id="prevModeNormal">Normal</span><span id="prevModeWhite">Mr. White</span></div>
+    <div class="prevsum" id="prevSummary">5 players</div>
+    <div class="prevacc"><h3>Players</h3><span class="prevstep"><b>−</b><span id="prevPlayers">5</span><b>+</b></span><span class="chev"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5L12 16l6.5-6.5"/></svg></span></div>
+    <div class="prevacc"><h3>Imposters</h3><span class="prevstep"><b>−</b><span id="prevImposters">1</span><b>+</b></span><span class="chev"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5L12 16l6.5-6.5"/></svg></span></div>
+    <div class="prevacc"><h3>Topic</h3><span class="pval" id="prevTopic">Mixed</span><span class="chev"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5L12 16l6.5-6.5"/></svg></span></div>
+    <div class="prevacc"><h3>Timer</h3><span class="pval" id="prevTimerVal">3m</span><div class="prevswitch" id="prevSwitch"></div><span class="chev"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5L12 16l6.5-6.5"/></svg></span></div>
+    <div class="prevdock"><button class="prevbtn" tabindex="-1">Start game</button></div>
    </div>
    <div class="micro" style="margin:20px 4px 10px">Accent colour</div>
    <div class="accentdots" id="accentSwatches"></div>
@@ -2134,7 +2150,11 @@ function stageIcon(){applyAppIconLogo();renderIconUI();try{updatePreview();}catc
 function applyIconChoice(color){stagedIconColor=color;stageIcon();}
 function applyIconBgChoice(bg){stagedIconBg=bg;stageIcon();}
 function updatePreview(){var pp=$("prevPlayers");if(pp)pp.textContent=S.players;
- var ps=$("prevSwitch");if(ps)ps.classList.toggle("on",!!S.timerOn);}
+ var pi=$("prevImposters");if(pi)pi.textContent=S.imposters;
+ var pt=$("prevTopic");if(pt)pt.textContent=S.pack===-1?"Mixed":PACKS[S.pack].name;
+ var pv=$("prevTimerVal");if(pv)pv.textContent=S.timer+"m";
+ var ps=$("prevSummary");if(ps)var _c=S.players-S.imposters-(S.mrWhiteMode?1:0);ps.textContent=S.players+" players \u00b7 "+_c+(_c===1?" Civilian":" Civilians")+" \u00b7 "+S.imposters+(S.imposters===1?" Imposter":" Imposters");
+ var mn=$("prevModeNormal"),mw=$("prevModeWhite");if(mn&&mw){mn.classList.toggle("sel",!S.mrWhiteMode);mw.classList.toggle("sel",!!S.mrWhiteMode);}}
 function renderIconUI(){var box=$("iconGrid");if(!box)return;
  if(!box._built){box._built=true;
   var order=["red","blue","indigo","purple","pink","orange","green","teal"];
