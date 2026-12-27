@@ -1,0 +1,1 @@
+Imposters header shows full text with a hints bulb icon; all four setup tabs equal height.

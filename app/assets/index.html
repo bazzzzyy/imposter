@@ -966,6 +966,10 @@ input.guess{font-family:var(--font);font-stretch:122%;font-variation-settings:'w
 .addplayer{font-weight:400;font-stretch:112%;font-variation-settings:'wdth' 112}
 input::placeholder,textarea::placeholder{font-family:var(--font);font-stretch:inherit;font-variation-settings:inherit}
 .acchead h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#acc-roles .acchead h2{flex:none;overflow:visible;text-overflow:clip}
+.accbulb{flex:1;display:inline-flex;align-items:center;color:var(--label2);opacity:.55;transition:color .25s,opacity .25s}
+.accbulb.on{color:var(--accent);opacity:1}
+.acchead{min-height:82px;box-sizing:border-box}
 </style></head><body>
 <div id="splash" aria-hidden="true"><div class="stile"><svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.6" r="2.15" fill="currentColor"/><rect x="9.9" y="9.7" width="4.2" height="9.3" rx="1.2" fill="currentColor"/></svg></div><div class="stitle">Imposter</div><div class="sbar"><i></i></div></div>
 
@@ -989,7 +993,7 @@ input::placeholder,textarea::placeholder{font-family:var(--font);font-stretch:in
   </div>
   <div class="acc" id="acc-roles">
    <div class="acchead" data-acc="roles" role="button" aria-expanded="false" aria-label="Imposters">
-    <h2>Imposters</h2><span class="accval" id="accRolesVal"></span>
+    <h2>Imposters</h2><span class="accbulb" id="accRolesBulb" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 18.4h5.6M10.2 21h3.6"/><path d="M12 3.4a6.1 6.1 0 0 1 3.9 10.8c-.65.55-1 1.15-1.15 2h-5.5c-.15-.85-.5-1.45-1.15-2A6.1 6.1 0 0 1 12 3.4z"/></svg></span>
     <div class="stepper"><button data-step="imposters:-1" aria-label="Fewer imposters"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><div class="val" id="v-imposters">1</div><button data-step="imposters:1" aria-label="More imposters"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
     <span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5L12 16l6.5-6.5"/></svg></span>
    </div>
@@ -1431,7 +1435,7 @@ function renderSetup(){
  segThumb("timerSeg");segThumb("themeSeg");segThumb("modeSeg");
  if(_timerRebuilt)document.querySelectorAll("[data-timer]").forEach(function(b){
    b.addEventListener("click",function(){if(!S.timerOn)return;S.timer=+b.getAttribute("data-timer");sfx("tap");buzz(8);save();renderSetup();});});
- var _arv=$("accRolesVal");if(_arv){var _rv=[];if(S.hints)_rv.push("hints");_arv.textContent=_rv.join(" · ");_arv.style.display=_rv.length?"":"none";}
+ var _arv=$("accRolesBulb");if(_arv)_arv.classList.toggle("on",!!S.hints);
  var _atv=$("accTopicVal");if(_atv)_atv.textContent=S.pack===-1?"Mixed":PACKS[S.pack].name;
  var _atmr=$("accTimerVal");if(_atmr){_atmr.textContent=S.timerOn?S.timer+"m":"";_atmr.style.display=S.timerOn?"":"none";}
  var ss=$("startSummary");
