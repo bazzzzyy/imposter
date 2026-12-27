@@ -1,0 +1,1 @@
+Icon background colour options: black, white, graphite, navy and cream, separate from icon and accent colours.

@@ -121,7 +121,15 @@ public class MainActivity extends Activity {
     private static final String[] ICON_ALIASES = {
         "IconDefault", "IconAccentBlue", "IconAccentIndigo", "IconAccentPurple",
         "IconAccentPink", "IconAccentRed", "IconAccentOrange", "IconAccentGreen",
-        "IconAccentTeal"
+        "IconAccentTeal",
+        "IconRedWhite", "IconRedGraphite", "IconRedNavy", "IconRedCream",
+        "IconBlueWhite", "IconBlueGraphite", "IconBlueNavy", "IconBlueCream",
+        "IconIndigoWhite", "IconIndigoGraphite", "IconIndigoNavy", "IconIndigoCream",
+        "IconPurpleWhite", "IconPurpleGraphite", "IconPurpleNavy", "IconPurpleCream",
+        "IconPinkWhite", "IconPinkGraphite", "IconPinkNavy", "IconPinkCream",
+        "IconOrangeWhite", "IconOrangeGraphite", "IconOrangeNavy", "IconOrangeCream",
+        "IconGreenWhite", "IconGreenGraphite", "IconGreenNavy", "IconGreenCream",
+        "IconTealWhite", "IconTealGraphite", "IconTealNavy", "IconTealCream"
     };
 
     /**
