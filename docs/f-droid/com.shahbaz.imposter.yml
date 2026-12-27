@@ -11,7 +11,7 @@ Repo: https://github.com/bazzzzyy/imposter.git
 Builds:
   - versionName: '4.58'
     versionCode: 65
-    commit: da1afc6c6bee02ba3cc46501b53ccfaa685200ea
+    commit: bf5866e2ae5e3f8ffe8610b73c6889645681ce1a
     build:
       - UNSIGNED=1 ANDROID_HOME=$$SDK$$ bash build.sh
     output: build/imposter.apk
