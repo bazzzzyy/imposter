@@ -648,7 +648,7 @@ box-shadow:0 3px 10px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08)}
 /* Switches: Dribbble liquid-glass toggle look, faked with gradients/shadows only.
    Longer 72x34 track, elongated oval glass thumb 42x28, vivid green ON. */
 .switch{width:72px;height:34px;border-radius:999px;overflow:visible;
-background:linear-gradient(180deg,rgba(120,120,128,.38),rgba(120,120,128,.30));
+background:linear-gradient(180deg,rgba(120,120,128,.30),rgba(120,120,128,.22));
 box-shadow:inset 0 1px 3px rgba(0,0,0,.18),inset 0 -1px 0 rgba(255,255,255,.12);
 transition:background .35s cubic-bezier(.32,.72,0,1),box-shadow .35s cubic-bezier(.32,.72,0,1)}
 .switch::before{content:"";position:absolute;inset:1px;border-radius:999px;pointer-events:none;z-index:1;
@@ -658,9 +658,9 @@ background:linear-gradient(180deg,#ffffff 0%,rgba(255,255,255,.94) 42%,rgba(238,
 box-shadow:inset 0 1.5px 1px rgba(255,255,255,1),inset 0 -7px 12px rgba(0,0,0,.07),
 inset 0 0 0 1px rgba(255,255,255,.65),0 4px 12px rgba(0,0,0,.22),0 1px 3px rgba(0,0,0,.14);
 transition:left .45s cubic-bezier(.32,1.45,.36,1),width .3s cubic-bezier(.32,1.45,.36,1),box-shadow .35s ease}
-.switch.on{background:linear-gradient(155deg,#67e35f 0%,#35cf4e 48%,#20b84a 100%);
+.switch.on{background:linear-gradient(155deg,#4be04b 0%,#22c55e 45%,#16a34a 100%);
 box-shadow:inset 0 1px 3px rgba(0,90,25,.28),inset 0 -1px 0 rgba(255,255,255,.28),0 3px 12px rgba(38,196,80,.35)}
-:root[data-theme="dark"] .switch.on{background:linear-gradient(155deg,#5fe86a 0%,#30d158 48%,#1fb84d 100%)}
+:root[data-theme="dark"] .switch.on{background:linear-gradient(155deg,#4be04b 0%,#22c55e 45%,#16a34a 100%);box-shadow:inset 0 1px 3px rgba(0,90,25,.35),0 3px 16px rgba(34,197,94,.55)}
 .switch.on::after{left:27px;
 background:linear-gradient(180deg,#ffffff 0%,rgba(255,255,255,.95) 40%,rgba(232,250,236,.94) 100%);
 box-shadow:inset 0 1.5px 1px rgba(255,255,255,1),inset 0 -7px 12px rgba(52,199,89,.20),
@@ -1427,7 +1427,7 @@ function renderSetup(){
    b.addEventListener("click",function(){if(!S.timerOn)return;S.timer=+b.getAttribute("data-timer");sfx("tap");buzz(8);save();renderSetup();});});
  var _arv=$("accRolesVal");if(_arv){var _rv=[];if(S.hints)_rv.push("hints");_arv.textContent=_rv.join(" · ");_arv.style.display=_rv.length?"":"none";}
  var _atv=$("accTopicVal");if(_atv)_atv.textContent=S.pack===-1?"Mixed":PACKS[S.pack].name;
- var _atmr=$("accTimerVal");if(_atmr)_atmr.textContent=S.timer+"m";
+ var _atmr=$("accTimerVal");if(_atmr){_atmr.textContent=S.timerOn?S.timer+"m":"";_atmr.style.display=S.timerOn?"":"none";}
  var ss=$("startSummary");
  if(ss)ss.innerHTML=S.players+" players · "+roleText+"<br>"+(S.pack===-1?"Mixed topics":esc(PACKS[S.pack].name))+" · "+(S.timerOn?S.timer+" minute timer":"No timer")+(S.hints?" · hints on":"")+(S.drawing?" · drawing mode":"");
  save();
