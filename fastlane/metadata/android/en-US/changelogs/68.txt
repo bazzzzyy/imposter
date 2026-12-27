@@ -1,0 +1,1 @@
+Hints bulb icon now only shows when hints are on, and disappears completely when off.

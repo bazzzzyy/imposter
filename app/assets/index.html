@@ -967,8 +967,8 @@ input.guess{font-family:var(--font);font-stretch:122%;font-variation-settings:'w
 input::placeholder,textarea::placeholder{font-family:var(--font);font-stretch:inherit;font-variation-settings:inherit}
 .acchead h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 #acc-roles .acchead h2{flex:none;overflow:visible;text-overflow:clip}
-.accbulb{flex:1;display:inline-flex;align-items:center;color:var(--label2);opacity:.55;transition:color .25s,opacity .25s}
-.accbulb.on{color:var(--accent);opacity:1}
+.accbulb{flex:1;display:inline-flex;align-items:center;color:var(--accent);opacity:0;visibility:hidden;transform:scale(.6);transform-origin:left center;transition:opacity .25s,transform .25s,visibility .25s}
+.accbulb.on{opacity:1;visibility:visible;transform:scale(1)}
 .acchead{min-height:82px;box-sizing:border-box}
 </style></head><body>
 <div id="splash" aria-hidden="true"><div class="stile"><svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.6" r="2.15" fill="currentColor"/><rect x="9.9" y="9.7" width="4.2" height="9.3" rx="1.2" fill="currentColor"/></svg></div><div class="stitle">Imposter</div><div class="sbar"><i></i></div></div>
