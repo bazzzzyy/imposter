@@ -1,0 +1,26 @@
+# Signing keys — never commit these
+*.keystore
+*.jks
+*.p12
+keystore.properties
+
+# Build outputs
+build/
+out/
+*.apk
+*.aab
+*.apks
+*.dex
+*.class
+
+# Local toolchains / SDKs
+jdk/
+sdk/
+*.zip
+*.tar.gz
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
