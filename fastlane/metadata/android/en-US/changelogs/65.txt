@@ -1,0 +1,1 @@
+Player names now match the Hints label weight (not bold). Fresh screenshots and a wide Archivo font on the website.

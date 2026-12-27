@@ -51,6 +51,15 @@ PY
 
 "$BT/zipalign" -f -p 4 build/base.apk build/aligned.apk
 
+if [ "${UNSIGNED:-0}" = "1" ]; then
+  # F-Droid signs with its own key; emit the aligned unsigned APK.
+  cp build/aligned.apk build/imposter.apk
+  echo "=== BADGING (unsigned) ==="
+  "$BT/aapt2" dump badging build/imposter.apk | head -n 5 || true
+  ls -lh build/imposter.apk
+  exit 0
+fi
+
 # Debug signing only. For a release build, sign with your own keystore
 # (never commit it) via KEYSTORE / KEYSTORE_PASS / KEY_ALIAS / KEY_PASS.
 KEYSTORE="${KEYSTORE:-debug.keystore}"
@@ -69,5 +78,5 @@ fi
 echo "=== VERIFY ==="
 "$BT/apksigner" verify --verbose build/imposter.apk
 echo "=== BADGING ==="
-"$BT/aapt2" dump badging build/imposter.apk | head -n 5
+"$BT/aapt2" dump badging build/imposter.apk | head -n 5 || true
 ls -lh build/imposter.apk

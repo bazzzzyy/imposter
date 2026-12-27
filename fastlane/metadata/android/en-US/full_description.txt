@@ -1,0 +1,20 @@
+One phone. One secret word. One imposter among you.
+
+Imposter is a pass-and-play party game for 3-24 players. Everyone gets the secret word except the imposter — scratch your role card open, ask each other questions, and vote out who you think is faking it.
+
+Features:
+• Pass-and-play on a single phone — no accounts, no codes, no Wi-Fi
+• Scratch-to-reveal role cards with no colour leaks
+• Mr. White mode: one player gets no word at all, pure bluff
+• 330 words across 11 topic packs, plus Mixed
+• Optional hints, round timer and drawing mode
+• Custom accent colour and matching launcher icon
+• Light and dark themes, scores kept between rounds
+
+Why I made this
+
+I play this game a lot with my friends, but the other Imposter apps just aren't as good — and they lock half the features behind a paywall. So I made my own: the version I actually wanted to play. It's free, fully offline, no ads, no paywalls. Everything's unlocked for everyone.
+
+— Shahbaz
+
+Fully offline: no internet permission, no tracking, no analytics. The only permission is VIBRATE, for haptics.

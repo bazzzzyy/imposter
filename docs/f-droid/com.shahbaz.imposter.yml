@@ -1,0 +1,22 @@
+Categories:
+  - Games
+License: MIT
+AuthorName: Shahbaz Shaikh
+SourceCode: https://github.com/bazzzzyy/imposter
+IssueTracker: https://github.com/bazzzzyy/imposter/issues
+
+RepoType: git
+Repo: https://github.com/bazzzzyy/imposter.git
+
+Builds:
+  - versionName: '4.58'
+    versionCode: 65
+    commit: da1afc6c6bee02ba3cc46501b53ccfaa685200ea
+    build:
+      - UNSIGNED=1 ANDROID_HOME=$$SDK$$ bash build.sh
+    output: build/imposter.apk
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: '4.58'
+CurrentVersionCode: 65
