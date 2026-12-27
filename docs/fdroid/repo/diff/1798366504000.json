@@ -6,14 +6,40 @@
         "size": 2105
       }
     },
-    "timestamp": 1798371040000
+    "timestamp": 1798371551000
   },
   "packages": {
     "com.shahbaz.imposter": {
       "metadata": {
-        "lastUpdated": 1798371040000
+        "lastUpdated": 1798371551000
       },
       "versions": {
+        "7f38fa7799d70b618f6e84fc5ba4f82ec28f12802e3e4468c99757561faa0527": {
+          "added": 1798371551000,
+          "file": {
+            "name": "/com.shahbaz.imposter_74.apk",
+            "sha256": "7f38fa7799d70b618f6e84fc5ba4f82ec28f12802e3e4468c99757561faa0527",
+            "size": 483253
+          },
+          "manifest": {
+            "versionName": "4.67",
+            "versionCode": 74,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 34
+            },
+            "signer": {
+              "sha256": [
+                "ada68cf1b5794202e989889b01ae9e3fba390f63c4c90323c6eb78cc939a8c3a"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.VIBRATE"
+              }
+            ]
+          }
+        },
         "fd1f170efdcbf062ed3a2a29eaf01b7cd1903d809d6dfe9f222e82a624b6287d": {
           "added": 1798371040000,
           "file": {
