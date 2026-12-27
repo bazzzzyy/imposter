@@ -28,15 +28,15 @@ I play this game a lot with my friends, but the other Imposter apps just aren't 
 
 | Setup | Players | Imposters |
 |---|---|---|
-| <img src="docs/screenshots/setup-v467.jpg" width="200" alt="Setup screen, sections collapsed"> | <img src="docs/screenshots/players-v467.jpg" width="200" alt="Players expanded with names"> | <img src="docs/screenshots/imposters-v467.jpg" width="200" alt="Imposters expanded"> |
+| <img src="docs/screenshots/setup-v470.jpg" width="200" alt="Setup screen, sections collapsed"> | <img src="docs/screenshots/players-v470.jpg" width="200" alt="Players expanded with names"> | <img src="docs/screenshots/imposters-v470.jpg" width="200" alt="Imposters expanded"> |
 
-| Topic | Scratch to reveal | Appearance preview |
+| Topic (1,100 words) | Scratch to reveal | Appearance preview |
 |---|---|---|
-| <img src="docs/screenshots/topic-v467.jpg" width="200" alt="Topic picker grid"> | <img src="docs/screenshots/reveal-v467.jpg" width="200" alt="Scratch-to-reveal role card"> | <img src="docs/screenshots/appearance-v467.jpg" width="200" alt="Appearance settings with live mini preview"> |
+| <img src="docs/screenshots/topic-v470.jpg" width="200" alt="Topic picker grid"> | <img src="docs/screenshots/reveal-v470.jpg" width="200" alt="Scratch-to-reveal role card"> | <img src="docs/screenshots/appearance-v470.jpg" width="200" alt="Appearance settings with live mini preview"> |
 
-| Accent & app icon | | |
+| Discuss & rotation | Voting | Game settings |
 |---|---|---|
-| <img src="docs/screenshots/settings-v467.jpg" width="200" alt="Accent colour separate from app icon colour and background"> | | |
+| <img src="docs/screenshots/discuss-v470.jpg" width="200" alt="Discuss screen, clockwise rotation"> | <img src="docs/screenshots/voting-v470.jpg" width="200" alt="Voting screen"> | <img src="docs/screenshots/settings-v470.jpg" width="200" alt="Voting and rotation settings"> |
 
 ## Features
 
@@ -45,7 +45,8 @@ I play this game a lot with my friends, but the other Imposter apps just aren't 
 | **3–24 players** | One device, pass-and-play — no accounts, no joining codes |
 | **Scratch-to-reveal cards** | Your role stays hidden until you scratch it open |
 | **Normal & Mr. White modes** | In Mr. White mode the imposter gets no word at all (optional hint) |
-| **Topic packs** | Built-in word lists across plenty of categories |
+| **Topic packs** | 1,100 words — 100 per pack across 11 topics, plus Mixed |
+| **Voting & rotation** | Group or pass-and-play voting (ties re-vote), 3-2-1 suspense countdown, clockwise/anticlockwise rotation alternating each game |
 | **Round timer** | Optional timer for questioning and voting |
 | **Drawing mode** | Draw your clue instead of saying it |
 | **Accent colour & icon picker** | Live Appearance preview, accent colour with custom wheel — separate from the launcher icon's own colour and background, light/dark themes |

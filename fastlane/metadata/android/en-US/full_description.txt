@@ -6,10 +6,12 @@ Features:
 • Pass-and-play on a single phone — no accounts, no codes, no Wi-Fi
 • Scratch-to-reveal role cards with no colour leaks
 • Mr. White mode: one player gets no word at all, pure bluff
-• 330 words across 11 topic packs, plus Mixed
-• Optional hints, round timer and drawing mode
+• 1,100 words across 11 topic packs (100 per pack), plus Mixed
+• Optional vague hints, round timer and drawing mode
+• Group or pass-and-play voting, ties re-vote, 3-2-1 countdown
+• Rotation alternates clockwise / anticlockwise each game
 • Custom accent colour and matching launcher icon
-• Light and dark themes, scores kept between rounds
+• Light and dark themes
 
 Why I made this
 

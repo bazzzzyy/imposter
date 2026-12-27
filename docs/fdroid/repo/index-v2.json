@@ -14,7 +14,7 @@
       }
     },
     "address": "https://bazzzzyy.github.io/imposter/fdroid/repo",
-    "timestamp": 1798371551000,
+    "timestamp": 1798379288000,
     "categories": {
       "Games": {
         "name": {
@@ -31,7 +31,7 @@
           "Games"
         ],
         "issueTracker": "https://github.com/bazzzzyy/imposter/issues",
-        "lastUpdated": 1798371551000,
+        "lastUpdated": 1798379288000,
         "license": "MIT",
         "sourceCode": "https://github.com/bazzzzyy/imposter",
         "webSite": "https://bazzzzyy.github.io/imposter/",
@@ -81,7 +81,7 @@
           "en-US": "Pass-and-play Imposter party game, fully offline with no ads or paywalls"
         },
         "description": {
-          "en-US": "One phone. One secret word. One imposter among you.\n\nImposter is a pass-and-play party game for 3-24 players. Everyone gets the secret word except the imposter — scratch your role card open, ask each other questions, and vote out who you think is faking it.\n\nFeatures:\n• Pass-and-play on a single phone — no accounts, no codes, no Wi-Fi\n• Scratch-to-reveal role cards with no colour leaks\n• Mr. White mode: one player gets no word at all, pure bluff\n• 330 words across 11 topic packs, plus Mixed\n• Optional hints, round timer and drawing mode\n• Custom accent colour and matching launcher icon\n• Light and dark themes, scores kept between rounds\n\nWhy I made this\n\nI play this game a lot with my friends, but the other Imposter apps just aren't as good — and they lock half the features behind a paywall. So I made my own: the version I actually wanted to play. It's free, fully offline, no ads, no paywalls. Everything's unlocked for everyone.\n\n— Shahbaz\n\nFully offline: no internet permission, no tracking, no analytics. The only permission is VIBRATE, for haptics."
+          "en-US": "One phone. One secret word. One imposter among you.\n\nImposter is a pass-and-play party game for 3-24 players. Everyone gets the secret word except the imposter — scratch your role card open, ask each other questions, and vote out who you think is faking it.\n\nFeatures:\n• Pass-and-play on a single phone — no accounts, no codes, no Wi-Fi\n• Scratch-to-reveal role cards with no colour leaks\n• Mr. White mode: one player gets no word at all, pure bluff\n• 1,100 words across 11 topic packs (100 per pack), plus Mixed\n• Optional vague hints, round timer, drawing mode, Group or pass-and-play voting with tie re-votes, 3-2-1 countdown, alternating rotation\n• Custom accent colour and matching launcher icon\n• Light and dark themes\n\nWhy I made this\n\nI play this game a lot with my friends, but the other Imposter apps just aren't as good — and they lock half the features behind a paywall. So I made my own: the version I actually wanted to play. It's free, fully offline, no ads, no paywalls. Everything's unlocked for everyone.\n\n— Shahbaz\n\nFully offline: no internet permission, no tracking, no analytics. The only permission is VIBRATE, for haptics."
         },
         "donate": [
           "https://ko-fi.com/bazzzzyy"
@@ -96,6 +96,32 @@
         "preferredSigner": "ada68cf1b5794202e989889b01ae9e3fba390f63c4c90323c6eb78cc939a8c3a"
       },
       "versions": {
+        "bf51335ad780c7d946651f25e963f98609a769723306cd05e815e4c6e6400cff": {
+          "added": 1798379288000,
+          "file": {
+            "name": "/com.shahbaz.imposter_77.apk",
+            "sha256": "bf51335ad780c7d946651f25e963f98609a769723306cd05e815e4c6e6400cff",
+            "size": 499637
+          },
+          "manifest": {
+            "versionName": "4.70",
+            "versionCode": 77,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 34
+            },
+            "signer": {
+              "sha256": [
+                "ada68cf1b5794202e989889b01ae9e3fba390f63c4c90323c6eb78cc939a8c3a"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.VIBRATE"
+              }
+            ]
+          }
+        },
         "7f38fa7799d70b618f6e84fc5ba4f82ec28f12802e3e4468c99757561faa0527": {
           "added": 1798371551000,
           "file": {

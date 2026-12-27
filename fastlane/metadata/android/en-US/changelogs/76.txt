@@ -1,0 +1,1 @@
+Vote overlap fix, 3-2-1 suspense countdown, vaguer hints, cleaner hint card, points removed, rotation alternating clockwise/anticlockwise.
