@@ -28,11 +28,15 @@ I play this game a lot with my friends, but the other Imposter apps just aren't 
 
 | Setup | Players | Imposters |
 |---|---|---|
-| <img src="docs/screenshots/setup-v463.jpg" width="200" alt="Setup screen, sections collapsed"> | <img src="docs/screenshots/players-v463.jpg" width="200" alt="Players expanded with names"> | <img src="docs/screenshots/imposters-v463.jpg" width="200" alt="Imposters expanded"> |
+| <img src="docs/screenshots/setup-v467.jpg" width="200" alt="Setup screen, sections collapsed"> | <img src="docs/screenshots/players-v467.jpg" width="200" alt="Players expanded with names"> | <img src="docs/screenshots/imposters-v467.jpg" width="200" alt="Imposters expanded"> |
 
-| Topic | Scratch to reveal | Make it yours |
+| Topic | Scratch to reveal | Appearance preview |
 |---|---|---|
-| <img src="docs/screenshots/topic-v463.jpg" width="200" alt="Topic picker grid"> | <img src="docs/screenshots/reveal-v463.jpg" width="200" alt="Scratch-to-reveal role card"> | <img src="docs/screenshots/settings-v463.jpg" width="200" alt="Accent colour and app icon settings"> |
+| <img src="docs/screenshots/topic-v467.jpg" width="200" alt="Topic picker grid"> | <img src="docs/screenshots/reveal-v467.jpg" width="200" alt="Scratch-to-reveal role card"> | <img src="docs/screenshots/appearance-v467.jpg" width="200" alt="Appearance settings with live mini preview"> |
+
+| Accent & app icon | | |
+|---|---|---|
+| <img src="docs/screenshots/settings-v467.jpg" width="200" alt="Accent colour separate from app icon colour and background"> | | |
 
 ## Features
 
@@ -44,7 +48,7 @@ I play this game a lot with my friends, but the other Imposter apps just aren't 
 | **Topic packs** | Built-in word lists across plenty of categories |
 | **Round timer** | Optional timer for questioning and voting |
 | **Drawing mode** | Draw your clue instead of saying it |
-| **Accent colour & icon picker** | Custom colour wheel, matching launcher icon, light/dark themes |
+| **Accent colour & icon picker** | Live Appearance preview, accent colour with custom wheel — separate from the launcher icon's own colour and background, light/dark themes |
 | **Haptics & sound** | Native vibration feedback, toggleable in settings |
 
 ## Install
