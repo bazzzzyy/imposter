@@ -948,6 +948,15 @@ box-shadow:inset 0 0 0 1.5px rgba(120,120,128,.18),0 18px 40px rgba(0,0,0,.28)!i
 #btn-reveal-next{background:var(--accent);color:var(--accent-contrast);box-shadow:none}
 #btn-reveal-next:disabled{background:var(--accent);color:var(--accent-contrast);opacity:.45;box-shadow:none}
 @media (prefers-reduced-motion:reduce){.flip .face.back{transition:none}}
+
+/* v4.52 header overflow + YT-style title font */
+:root{--font-title:"Roboto Condensed","sans-serif-condensed","Roboto","Inter",-apple-system,system-ui,sans-serif}
+.acchead{min-width:0;overflow:hidden}
+.acchead h2{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acchead .accval{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acchead .stepper,.acchead .switch{flex:none}
+.acchead .chev{flex:none;margin-left:0}
+h1,h2,.acchead h2,.btn,.seg button,.brand,.stitle{font-family:var(--font-title);font-weight:600;font-stretch:condensed;letter-spacing:-.02em}
 </style></head><body>
 <div id="splash" aria-hidden="true"><div class="stile"><svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.6" r="2.15" fill="currentColor"/><rect x="9.9" y="9.7" width="4.2" height="9.3" rx="1.2" fill="currentColor"/></svg></div><div class="stitle">Imposter</div><div class="sbar"><i></i></div></div>
 
@@ -1413,7 +1422,7 @@ function renderSetup(){
  segThumb("timerSeg");segThumb("themeSeg");segThumb("modeSeg");
  if(_timerRebuilt)document.querySelectorAll("[data-timer]").forEach(function(b){
    b.addEventListener("click",function(){if(!S.timerOn)return;S.timer=+b.getAttribute("data-timer");sfx("tap");buzz(8);save();renderSetup();});});
- var _arv=$("accRolesVal");if(_arv){var _rv=[];if(S.whites===1)_rv.push("Mr. White");if(S.hints)_rv.push("hints");_arv.textContent=_rv.join(" · ");_arv.style.display=_rv.length?"":"none";}
+ var _arv=$("accRolesVal");if(_arv){var _rv=[];if(S.hints)_rv.push("hints");_arv.textContent=_rv.join(" · ");_arv.style.display=_rv.length?"":"none";}
  var _atv=$("accTopicVal");if(_atv)_atv.textContent=S.pack===-1?"Mixed":PACKS[S.pack].name;
  var _atmr=$("accTimerVal");if(_atmr)_atmr.textContent=S.timer+"m";
  var ss=$("startSummary");
@@ -1495,7 +1504,7 @@ document.querySelectorAll("[data-theme-opt]").forEach(function(b){
 [["sw-hints","hints"],["sw-drawing","drawing"],["sw-sound","sound"],["sw-haptics","haptics"],["sw-credit","credit"],["sw-timer","timerOn"]].forEach(function(pair){
  $(pair[0]).addEventListener("click",function(){S[pair[1]]=!S[pair[1]];sfx("tap");buzz(10);renderSetup();});
 });
-$("sw-timer").addEventListener("click",function(){if(S.timerOn)openAcc("timer",true);});
+$("sw-timer").addEventListener("click",function(){if(S.timerOn)openAcc("timer",true);else if(_openAcc==="timer")openAcc(null,true);});
 document.querySelectorAll("[data-mode]").forEach(function(b){
  b.addEventListener("click",function(){
   var wantWhite=b.getAttribute("data-mode")==="mrwhite";
