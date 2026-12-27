@@ -1,16 +1,42 @@
 {
   "repo": {
-    "timestamp": 1798382684000
+    "timestamp": 1798383047000
   },
   "packages": {
     "com.shahbaz.imposter": {
       "metadata": {
-        "lastUpdated": 1798382684000,
+        "lastUpdated": 1798383047000,
         "description": {
-          "en-US": "One phone. One secret word. One imposter among you.\n\nImposter is a pass-and-play party game for 3-24 players. Everyone gets the secret word except the imposter — scratch your role card open, ask each other questions, and vote out who you think is faking it.\n\nFeatures:\n• Pass-and-play on a single phone — no accounts, no codes, no Wi-Fi\n• Scratch-to-reveal role cards with no colour leaks\n• Mr. White mode: one player gets no word at all, pure bluff\n• 1,100 words across 11 topic packs (100 per pack), plus Mixed\n• Optional vague hints, round timer, drawing mode, Group or pass-and-play voting with tie re-votes, 3-2-1 countdown, alternating rotation\n• Custom accent colour and matching launcher icon\n• Light and dark themes\n\nWhy I made this\n\nI play this game a lot with my friends, but the other Imposter apps just aren't as good — and they lock half the features behind a paywall. So I made my own: the version I actually wanted to play. It's free, fully offline, no ads, no paywalls. Everything's unlocked for everyone.\n\n— Shahbaz\n\nFully offline: no internet permission, no tracking, no analytics. The only permission is VIBRATE, for haptics."
+          "en-US": "One phone. One secret word. One imposter among you.\n\nImposter is a pass-and-play party game for 3-24 players. Everyone gets the secret word except the imposter — scratch your role card open, ask each other questions, and vote out who you think is faking it.\n\nFeatures:\n• Pass-and-play on a single phone — no accounts, no codes, no Wi-Fi\n• Scratch-to-reveal role cards with no colour leaks\n• Mr. White mode: one player gets no word at all, pure bluff\n• 1,100 words across 11 topic packs (100 per pack), plus Mixed\n• Optional vague hints, round timer, drawing mode, Group or tap-your-name pass-and-play voting in any order with tie re-votes, 3-2-1 countdown, alternating rotation\n• Custom accent colour and matching launcher icon\n• Light and dark themes\n\nWhy I made this\n\nI play this game a lot with my friends, but the other Imposter apps just aren't as good — and they lock half the features behind a paywall. So I made my own: the version I actually wanted to play. It's free, fully offline, no ads, no paywalls. Everything's unlocked for everyone.\n\n— Shahbaz\n\nFully offline: no internet permission, no tracking, no analytics. The only permission is VIBRATE, for haptics."
         }
       },
       "versions": {
+        "fb04c2e4f314186711904476c562fe8887adebd512541e3b53d633269f1277ba": {
+          "added": 1798383047000,
+          "file": {
+            "name": "/com.shahbaz.imposter_84.apk",
+            "sha256": "fb04c2e4f314186711904476c562fe8887adebd512541e3b53d633269f1277ba",
+            "size": 495541
+          },
+          "manifest": {
+            "versionName": "4.77",
+            "versionCode": 84,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 34
+            },
+            "signer": {
+              "sha256": [
+                "ada68cf1b5794202e989889b01ae9e3fba390f63c4c90323c6eb78cc939a8c3a"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.VIBRATE"
+              }
+            ]
+          }
+        },
         "97891eadffa4bc4d7031d4ac5cfb266e5563b3684376af514209102017e8eb21": {
           "added": 1798382684000,
           "file": {
