@@ -22,11 +22,11 @@ out before they guess the word.
 
 | Setup | Players | Roles |
 |---|---|---|
-| <img src="docs/screenshots/setup.jpg" width="200" alt="Setup screen, sections collapsed"> | <img src="docs/screenshots/players.jpg" width="200" alt="Players expanded with names"> | <img src="docs/screenshots/roles.jpg" width="200" alt="Roles expanded"> |
+| <img src="docs/screenshots/setup-v454.jpg" width="200" alt="Setup screen, sections collapsed"> | <img src="docs/screenshots/players-v454.jpg" width="200" alt="Players expanded with names"> | <img src="docs/screenshots/roles-v454.jpg" width="200" alt="Roles expanded"> |
 
 | Topic | Scratch to reveal | Make it yours |
 |---|---|---|
-| <img src="docs/screenshots/topic.jpg" width="200" alt="Topic picker grid"> | <img src="docs/screenshots/reveal.jpg" width="200" alt="Scratch-to-reveal role card"> | <img src="docs/screenshots/settings.jpg" width="200" alt="Accent colour and app icon settings"> |
+| <img src="docs/screenshots/topic-v454.jpg" width="200" alt="Topic picker grid"> | <img src="docs/screenshots/reveal-v454.jpg" width="200" alt="Scratch-to-reveal role card"> | <img src="docs/screenshots/settings-v454.jpg" width="200" alt="Accent colour and app icon settings"> |
 
 ## Features
 
@@ -44,7 +44,7 @@ out before they guess the word.
 ## Install
 
 Download the APK from the
-[Releases page](https://github.com/shahbaazzz2/imposter/releases)
+[Releases page](https://github.com/bazzzzyy/imposter/releases)
 and sideload it, or build it yourself (below).
 
 > Requires Android 7.0 (API 24) or newer.
@@ -58,7 +58,7 @@ Requirements:
 - `python3`
 
 ```bash
-git clone https://github.com/shahbaazzz2/imposter.git
+git clone https://github.com/bazzzzyy/imposter.git
 cd imposter
 export ANDROID_SDK_ROOT="$HOME/Android/Sdk"   # your SDK location
 bash build.sh
