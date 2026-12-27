@@ -1,66 +1,77 @@
+<div align="center">
+
+<img src="docs/icon.png" width="96" alt="Imposter app icon">
+
 # Imposter
 
-A pass-and-play party game for one phone. Everyone gets the secret word —
-except the imposter. Ask questions, spot who is bluffing, and vote them out
-before they guess the word.
+**One phone. One secret word. One imposter among you.**
 
-Made with ♥ by Shahbaz
+A pass-and-play party game for Android — everyone gets the secret word
+except the imposter. Ask questions, spot who is bluffing, and vote them
+out before they guess the word.
 
-## Features
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Platform: Android](https://img.shields.io/badge/Platform-Android-3DDC84)
+![Offline](https://img.shields.io/badge/Offline-100%25-blue)
+![No tracking](https://img.shields.io/badge/Tracking-none-lightgrey)
+![No ads](https://img.shields.io/badge/Ads-none-lightgrey)
 
-- **3–24 players** on a single device, pass-and-play
-- **Scratch-to-reveal** role cards, so nobody sees your word by accident
-- **Normal and Mr. White modes** — in Mr. White mode the imposter gets no
-  word at all (an optional hint can be turned on)
-- **Topic packs** with built-in word lists
-- **Optional round timer** for questioning and voting
-- **Drawing mode** — draw your clue instead of saying it
-- **Customisable accent colour and launcher icon**, with light/dark themes
-- **Fully offline** — no accounts, no tracking, no ads
-- **One permission only:** `VIBRATE`, for haptics. No internet permission.
+</div>
 
 ## Screenshots
 
-<!-- TODO: add screenshots to screenshots/ and link them here. -->
-_Screenshots coming soon._
+| Setup | Roles | Scratch to reveal | Make it yours |
+|---|---|---|---|
+| <img src="docs/screenshots/setup.jpg" width="200" alt="Player setup screen"> | <img src="docs/screenshots/roles.jpg" width="200" alt="Roles screen"> | <img src="docs/screenshots/reveal.jpg" width="200" alt="Scratch-to-reveal role card"> | <img src="docs/screenshots/settings.jpg" width="200" alt="Accent colour settings"> |
 
-## How it works
+<div align="center">
+<img src="docs/screenshots/icons.jpg" width="200" alt="Launcher icon picker">
+</div>
 
-The whole game is a single self-contained web page
-(`app/assets/index.html`, no external requests) wrapped in a small native
-Android activity (`MainActivity.java`) that provides haptics, edge-to-edge
-system bars, back-gesture handling, and launcher-icon switching.
+## Features
 
-```
-app/
-  AndroidManifest.xml
-  assets/index.html                          the entire game UI + logic
-  res/                                       launcher icons (per accent)
-  src/com/shahbaz/imposter/MainActivity.java native WebView wrapper
-build.sh                                     Gradle-free build script
-```
+| | |
+|---|---|
+| **3–24 players** | One device, pass-and-play — no accounts, no joining codes |
+| **Scratch-to-reveal cards** | Your role stays hidden until you scratch it open |
+| **Normal & Mr. White modes** | In Mr. White mode the imposter gets no word at all (optional hint) |
+| **Topic packs** | Built-in word lists across plenty of categories |
+| **Round timer** | Optional timer for questioning and voting |
+| **Drawing mode** | Draw your clue instead of saying it |
+| **Accent colour & icon picker** | Custom colour wheel, matching launcher icon, light/dark themes |
+| **Haptics & sound** | Native vibration feedback, toggleable in settings |
 
-Package name: `com.shahbaz.imposter` · minSdk 24 · targetSdk 34
+## Install
 
-## Building
+Download the APK from the
+[Releases page](https://github.com/shahbaazzz2/imposter/releases)
+and sideload it, or build it yourself (below).
+
+> Requires Android 7.0 (API 24) or newer.
+
+## Build from source
 
 Requirements:
 
 - JDK 17
 - Android SDK with **build-tools 34.0.0** and **platform android-34**
-- `python3` (used to add the dex file to the APK)
+- `python3`
 
 ```bash
+git clone https://github.com/shahbaazzz2/imposter.git
+cd imposter
 export ANDROID_SDK_ROOT="$HOME/Android/Sdk"   # your SDK location
 bash build.sh
 ```
 
-That produces a debug-signed `build/imposter.apk` you can install with
-`adb install build/imposter.apk` or copy to your phone.
+That produces a debug-signed `build/imposter.apk`:
 
-The script uses `aapt2`, `javac`, `d8`, `zipalign`, and `apksigner` directly —
-no Gradle needed. To sign a release build with your own keystore instead of
-the auto-generated debug key:
+```bash
+adb install build/imposter.apk
+```
+
+No Gradle — `build.sh` drives `aapt2`, `javac`, `d8`, `zipalign`, and
+`apksigner` directly. To sign with your own release keystore:
 
 ```bash
 KEYSTORE=/path/to/release.keystore \
@@ -70,6 +81,41 @@ bash build.sh
 
 Never commit a keystore; `*.keystore` and `*.jks` are gitignored.
 
+## How it works
+
+The whole game is one self-contained page
+([`app/assets/index.html`](app/assets/index.html), zero external requests)
+wrapped in a small native activity
+([`MainActivity.java`](app/src/com/shahbaz/imposter/MainActivity.java))
+that provides haptics, edge-to-edge system bars, back-gesture handling,
+and launcher-icon switching.
+
+```
+app/
+  AndroidManifest.xml
+  assets/index.html                          the entire game UI + logic
+  res/                                       launcher icons (per accent)
+  src/com/shahbaz/imposter/MainActivity.java native WebView wrapper
+docs/                                        GitHub Pages site + screenshots
+build.sh                                     Gradle-free build script
+```
+
+Package: `com.shahbaz.imposter` · minSdk 24 · targetSdk 34
+
+## Privacy
+
+- **Fully offline.** The app has no internet permission and makes no
+  network requests.
+- **No tracking, no analytics, no ads, no accounts.**
+- **One permission only:** `VIBRATE`, for haptics.
+- Player names and settings never leave your phone.
+
 ## License
 
-MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Shahbaz Shaikh.
+[MIT](LICENSE) © 2026 Shahbaz Shaikh
+
+<div align="center">
+
+Made with ♥ by Shahbaz
+
+</div>

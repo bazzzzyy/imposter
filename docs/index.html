@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imposter — pass-and-play party game for Android</title>
+<meta name="description" content="One phone. One secret word. One imposter among you. Offline pass-and-play party game for 3–24 players. No tracking, no ads.">
+<link rel="icon" href="icon.png">
+<style>
+  :root{
+    --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --text:#fff;
+    --muted:#98989f; --accent:#0a84ff; --red:#ff3b30; --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.5;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{padding:72px 0 40px;text-align:center}
+  .icon{width:112px;height:112px;border-radius:26px;display:block;margin:0 auto 24px}
+  h1{font-size:56px;font-weight:800;letter-spacing:-1.5px}
+  .tagline{font-size:22px;color:var(--muted);margin:12px auto 8px;max-width:560px}
+  .tagline strong{color:var(--text);font-weight:600}
+  .badges{margin:20px 0 30px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .badge{background:var(--card2);color:var(--muted);border-radius:999px;
+    padding:6px 14px;font-size:13px;font-weight:600}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;border-radius:999px;padding:15px 32px;
+    font-size:17px;font-weight:700;text-decoration:none}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-secondary{background:var(--card2);color:var(--text)}
+  .note{color:var(--muted);font-size:13px;margin-top:14px}
+  section{padding:44px 0}
+  h2{font-size:32px;font-weight:800;letter-spacing:-.8px;margin-bottom:22px;text-align:center}
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+  .shots figure{text-align:center}
+  .shots img{width:100%;border-radius:28px;border:1px solid var(--card2);display:block}
+  .shots figcaption{color:var(--muted);font-size:14px;margin-top:10px;font-weight:600}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .feature{background:var(--card);border-radius:var(--radius);padding:22px}
+  .feature h3{font-size:18px;margin-bottom:6px}
+  .feature p{color:var(--muted);font-size:15px}
+  .privacy{background:var(--card);border-radius:var(--radius);padding:28px;text-align:center}
+  .privacy p{color:var(--muted);max-width:620px;margin:0 auto}
+  .privacy strong{color:var(--text)}
+  footer{padding:40px 0 56px;text-align:center;color:var(--muted);font-size:14px}
+  footer a{color:var(--accent);text-decoration:none}
+  .heart{color:var(--red)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="icon" src="icon.png" alt="Imposter app icon">
+    <h1>Imposter</h1>
+    <p class="tagline"><strong>One phone. One secret word. One imposter among you.</strong><br>
+    Everyone gets the word — except the imposter. Ask questions, spot the
+    bluff, and vote them out before they guess it.</p>
+    <div class="badges">
+      <span class="badge">Android</span>
+      <span class="badge">3–24 players</span>
+      <span class="badge">100% offline</span>
+      <span class="badge">No tracking</span>
+      <span class="badge">No ads</span>
+      <span class="badge">MIT licensed</span>
+    </div>
+    <div class="cta">
+      <!-- TODO: point this at the GitHub Releases APK once published -->
+      <a class="btn btn-primary" href="#">Download APK</a>
+      <a class="btn btn-secondary" href="https://github.com/shahbaazzz2/imposter">View on GitHub</a>
+    </div>
+    <p class="note">APK download coming soon — for now, build it from source in one command.
+    Requires Android 7.0 or newer.</p>
+  </header>
+
+  <section>
+    <h2>See it in play</h2>
+    <div class="shots">
+      <figure><img src="screenshots/setup.jpg" alt="Player setup screen"><figcaption>Set up in seconds</figcaption></figure>
+      <figure><img src="screenshots/roles.jpg" alt="Roles screen"><figcaption>Pick your roles</figcaption></figure>
+      <figure><img src="screenshots/reveal.jpg" alt="Scratch-to-reveal role card"><figcaption>Scratch to reveal</figcaption></figure>
+      <figure><img src="screenshots/settings.jpg" alt="Accent colour settings"><figcaption>Make it yours</figcaption></figure>
+      <figure><img src="screenshots/icons.jpg" alt="Launcher icon picker"><figcaption>Matching app icon</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Features</h2>
+    <div class="features">
+      <div class="feature"><h3>Pass-and-play</h3><p>3–24 players on a single phone. No accounts, no joining codes, no Wi-Fi needed.</p></div>
+      <div class="feature"><h3>Scratch-to-reveal</h3><p>Role cards stay hidden until you scratch them open — no accidental peeks.</p></div>
+      <div class="feature"><h3>Mr. White mode</h3><p>The imposter gets no word at all. Survive on pure bluff, or take the optional hint.</p></div>
+      <div class="feature"><h3>Topic packs</h3><p>Built-in word lists across plenty of categories, ready out of the box.</p></div>
+      <div class="feature"><h3>Timer &amp; drawing mode</h3><p>Optional round timer, or draw your clue instead of saying it.</p></div>
+      <div class="feature"><h3>Your colour, your icon</h3><p>Custom accent colour wheel with a matching launcher icon, in light or dark.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="privacy">
+      <h2>Private by design</h2>
+      <p>Imposter is <strong>fully offline</strong> — it has no internet permission,
+      no tracking, no analytics, and no ads. The only permission it asks for is
+      <strong>VIBRATE</strong>, for haptics. Player names and settings never leave your phone.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Open source under the <a href="https://github.com/shahbaazzz2/imposter/blob/main/LICENSE">MIT License</a>
+    · <a href="https://github.com/shahbaazzz2/imposter">github.com/shahbaazzz2/imposter</a></p>
+    <p style="margin-top:10px">Made with <span class="heart">♥</span> by Shahbaz</p>
+  </footer>
+
+</div>
+</body>
+</html>
