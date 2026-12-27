@@ -20,13 +20,13 @@ out before they guess the word.
 
 ## Screenshots
 
-| Setup | Roles | Scratch to reveal | Make it yours |
-|---|---|---|---|
-| <img src="docs/screenshots/setup.jpg" width="200" alt="Player setup screen"> | <img src="docs/screenshots/roles.jpg" width="200" alt="Roles screen"> | <img src="docs/screenshots/reveal.jpg" width="200" alt="Scratch-to-reveal role card"> | <img src="docs/screenshots/settings.jpg" width="200" alt="Accent colour settings"> |
+| Setup | Players | Roles |
+|---|---|---|
+| <img src="docs/screenshots/setup.jpg" width="200" alt="Setup screen, sections collapsed"> | <img src="docs/screenshots/players.jpg" width="200" alt="Players expanded with names"> | <img src="docs/screenshots/roles.jpg" width="200" alt="Roles expanded"> |
 
-<div align="center">
-<img src="docs/screenshots/icons.jpg" width="200" alt="Launcher icon picker">
-</div>
+| Topic | Scratch to reveal | Make it yours |
+|---|---|---|
+| <img src="docs/screenshots/topic.jpg" width="200" alt="Topic picker grid"> | <img src="docs/screenshots/reveal.jpg" width="200" alt="Scratch-to-reveal role card"> | <img src="docs/screenshots/settings.jpg" width="200" alt="Accent colour and app icon settings"> |
 
 ## Features
 
