@@ -11,14 +11,14 @@ RepoType: git
 Repo: https://github.com/bazzzzyy/imposter.git
 
 Builds:
-  - versionName: '4.77'
-    versionCode: 84
-    commit: ec6330c083b46daf86104148d57acf2d67f8c5ad
+  - versionName: '4.78'
+    versionCode: 85
+    commit: 14b36e74925125339666dadedb3ed42ffa651e02
     build:
       - UNSIGNED=1 ANDROID_HOME=$$SDK$$ bash build.sh
     output: build/imposter.apk
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: '4.77'
-CurrentVersionCode: 84
+CurrentVersion: '4.78'
+CurrentVersionCode: 85
