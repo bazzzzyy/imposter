@@ -960,7 +960,13 @@ h1,h2,.acchead h2,.brand,.stitle{font-family:var(--font);font-weight:700;letter-
 .acchead .stepper,.acchead .switch{flex:none}
 .acchead .chev{flex:none;margin-left:0}
 
-body{font-stretch:112%}h1,h2,h3,.brand,button,.seg button{font-stretch:122%}.acchead h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+body{font-stretch:112%;font-variation-settings:'wdth' 112}
+h1,h2,h3,.brand,button,.seg button{font-stretch:122%;font-variation-settings:'wdth' 122}
+/* v4.57 form controls don't inherit font-stretch from body in WebView: set wide explicitly */
+input,select,textarea{font-family:var(--font);font-stretch:112%;font-variation-settings:'wdth' 112}
+.chip input,input.guess{font-family:var(--font);font-stretch:122%;font-variation-settings:'wdth' 122;font-weight:500}
+input::placeholder,textarea::placeholder{font-family:var(--font);font-stretch:inherit;font-variation-settings:inherit}
+.acchead h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 </style></head><body>
 <div id="splash" aria-hidden="true"><div class="stile"><svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.6" r="2.15" fill="currentColor"/><rect x="9.9" y="9.7" width="4.2" height="9.3" rx="1.2" fill="currentColor"/></svg></div><div class="stitle">Imposter</div><div class="sbar"><i></i></div></div>
 
@@ -1712,7 +1718,7 @@ function drawCoating(){
  var accent=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#007aff";
  ctx.strokeStyle=accent;ctx.lineWidth=2.5;
  ctx.beginPath();ctx.arc(w/2,hh/2-34,34,0,Math.PI*2);ctx.stroke();
- ctx.fillStyle=accent;ctx.font="700 30px 'Archivo',system-ui,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+ try{ctx.fontStretch='122%';ctx.fontVariationSettings="'wdth' 122"}catch(e){}ctx.fillStyle=accent;ctx.font="700 30px 'Archivo',system-ui,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
  ctx.fillText("?",w/2,hh/2-32);
  ctx.fillStyle=dark?"#f2f2f7":"#1c1c1e";ctx.font="700 21px 'Archivo',system-ui,sans-serif";
  ctx.fillText("Scratch to reveal",w/2,hh/2+34);
