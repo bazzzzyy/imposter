@@ -1,0 +1,1 @@
+New Appearance settings: live preview, accent colour dots with custom wheel, and a separate app icon colour picker. Everything applies instantly — no Confirm, no sliders. Accent and icon are independent.

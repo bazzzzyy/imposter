@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" id="metaTheme" content="#f2f2f7">
-<script>try{var _t=(JSON.parse(localStorage.getItem("imposter2")||"null")||{}).theme||"system";var _d=_t==="dark"||(_t==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",_d?"dark":"light");document.documentElement.setAttribute("data-credit",(JSON.parse(localStorage.getItem("imposter2")||"null")||{}).credit===false?"off":"on");var _s=JSON.parse(localStorage.getItem("imposter2")||"null")||{};var _P={blue:["#007aff","#0a84ff"],indigo:["#5856d6","#5e5ce6"],purple:["#af52de","#bf5af2"],pink:["#ff2d55","#ff375f"],red:["#ff3b30","#ff453a"],orange:["#ff9500","#ff9f0a"],green:["#34c759","#30d158"],teal:["#30b0c7","#40c8e0"]};var _hex=_s.accent==="custom"&&/^#[0-9a-f]{6}$/i.test(_s.accentHex||"")?_s.accentHex:(_P[_s.accent]||_P.red)[_d?1:0];var _r=parseInt(_hex.slice(1,3),16),_g=parseInt(_hex.slice(3,5),16),_b=parseInt(_hex.slice(5,7),16);var _st=document.documentElement.style;_st.setProperty("--accent",_hex);_st.setProperty("--accent2",_hex);_st.setProperty("--accent-rgb",_r+","+_g+","+_b);_st.setProperty("--accent-tint","rgba("+_r+","+_g+","+_b+",.14)");_st.setProperty("--accent-soft","rgba("+_r+","+_g+","+_b+",.24)");_st.setProperty("--accent-contrast",(.299*_r+.587*_g+.114*_b)>165?"#000":"#fff");_st.setProperty("--logo-bg","#000000");_st.setProperty("--logo-i",_s.appIcon==="accent"?"var(--accent)":"#ff3b30");}catch(e){document.documentElement.setAttribute("data-theme","light");}</script>
+<script>try{var _t=(JSON.parse(localStorage.getItem("imposter2")||"null")||{}).theme||"system";var _d=_t==="dark"||(_t==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",_d?"dark":"light");document.documentElement.setAttribute("data-credit",(JSON.parse(localStorage.getItem("imposter2")||"null")||{}).credit===false?"off":"on");var _s=JSON.parse(localStorage.getItem("imposter2")||"null")||{};var _P={blue:["#007aff","#0a84ff"],indigo:["#5856d6","#5e5ce6"],purple:["#af52de","#bf5af2"],pink:["#ff2d55","#ff375f"],red:["#ff3b30","#ff453a"],orange:["#ff9500","#ff9f0a"],green:["#34c759","#30d158"],teal:["#30b0c7","#40c8e0"]};var _hex=_s.accent==="custom"&&/^#[0-9a-f]{6}$/i.test(_s.accentHex||"")?_s.accentHex:(_P[_s.accent]||_P.red)[_d?1:0];var _r=parseInt(_hex.slice(1,3),16),_g=parseInt(_hex.slice(3,5),16),_b=parseInt(_hex.slice(5,7),16);var _st=document.documentElement.style;_st.setProperty("--accent",_hex);_st.setProperty("--accent2",_hex);_st.setProperty("--accent-rgb",_r+","+_g+","+_b);_st.setProperty("--accent-tint","rgba("+_r+","+_g+","+_b+",.14)");_st.setProperty("--accent-soft","rgba("+_r+","+_g+","+_b+",.24)");_st.setProperty("--accent-contrast",(.299*_r+.587*_g+.114*_b)>165?"#000":"#fff");_st.setProperty("--logo-bg","#000000");var _IC={blue:"#0a84ff",indigo:"#5e5ce6",purple:"#bf5af2",pink:"#ff375f",red:"#ff453a",orange:"#ff9f0a",green:"#30d158",teal:"#40c8e0"};_st.setProperty("--logo-i",_IC[_s.iconColor]||(_s.appIcon==="accent"?_hex:"#ff3b30"));}catch(e){document.documentElement.setAttribute("data-theme","light");}</script>
 <title>Imposter</title>
 <script>
 window.__err=function(m){try{console.error(m)}catch(e){}};
@@ -959,6 +959,41 @@ input::placeholder,textarea::placeholder{font-family:var(--font);font-stretch:in
 .accbulb{flex:1;display:inline-flex;align-items:center;color:var(--accent);opacity:0;visibility:hidden;transform:scale(.6);transform-origin:left center;transition:opacity .25s,transform .25s,visibility .25s}
 .accbulb.on{opacity:1;visibility:visible;transform:scale(1)}
 .acchead{min-height:82px;box-sizing:border-box}
+
+/* v4.64 Appearance redesign: live preview, instant accent/icon */
+.prevcard{background:#000;border-radius:26px;padding:26px 22px 22px;display:flex;flex-direction:column;align-items:center;gap:20px}
+:root[data-theme="light"] .prevcard{background:#fff;box-shadow:inset 0 0 0 1px var(--sep)}
+.previcon{width:92px;height:92px;border-radius:24px;background:#000;display:flex;align-items:center;justify-content:center;color:var(--logo-i,#ff3b30);box-shadow:inset 0 0 0 1px rgba(128,128,128,.35);transition:color .25s}
+.prevbtn{width:100%;border:0;border-radius:999px;padding:17px;background:var(--accent);color:var(--accent-contrast);font:inherit;font-size:19px;font-weight:700;cursor:pointer;transition:background .25s}
+.prevrow{width:100%;display:flex;align-items:center;justify-content:space-between;font-size:19px;font-weight:500;color:var(--label)}
+:root[data-theme="dark"] .prevrow{color:#fff}
+.prevstep{display:flex;align-items:center;gap:18px;background:var(--card2);border-radius:999px;padding:10px 20px;font-weight:700}
+.prevstep b{color:var(--accent);font-size:20px}
+.accentdots{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:2px 2px 0}
+.accentdots .swatch{width:46px;height:46px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:19px}
+.accentdots .swatch .tick{opacity:0;transform:scale(.5);transition:opacity .2s,transform .25s cubic-bezier(.32,1.45,.36,1)}
+.accentdots .swatch.sel .tick{opacity:1;transform:scale(1)}
+.accentdots .swatch.sel{box-shadow:none}
+.wheeldot{background:conic-gradient(#ff3b30,#ff9500,#ffcc00,#34c759,#30b0c7,#007aff,#af52de,#ff2d55,#ff3b30)!important}
+.wheelpanel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.32,.72,0,1)}
+.wheelpanel.open{grid-template-rows:1fr}
+.wheelpanel>div{overflow:hidden;display:flex;justify-content:center}
+.wheelpanel.open>div{padding:18px 0 4px}
+.icontiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.icontiles .iconchoice{background:var(--card2);border-radius:24px;padding:24px 0 18px;gap:14px;box-shadow:inset 0 0 0 3px transparent;transition:box-shadow .25s}
+.icontiles .iconchoice.sel{box-shadow:inset 0 0 0 3px var(--accent)}
+.icontiles .iconchoice .itile{width:82px;height:82px;border-radius:21px;box-shadow:none}
+.icontiles .iconchoice.sel .itile{box-shadow:none;transform:none}
+.icontiles .iconchoice .ilabel{font-size:18px;font-weight:600;color:var(--label)}
+.icontiles .iconchoice.sel .ilabel{color:var(--label)}
+
+.iconpick{display:flex;flex-direction:column;align-items:center;gap:18px;background:var(--card2);border-radius:24px;padding:24px 18px 20px}
+.iconpick .bigicon{width:92px;height:92px;border-radius:24px;background:#000;display:flex;align-items:center;justify-content:center;color:var(--logo-i,#ff3b30);transition:color .25s}
+.icondots{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.icondots .swatch{width:46px;height:46px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:19px;border:0;border-radius:50%;cursor:pointer;transition:transform .3s cubic-bezier(.32,1.4,.36,1)}
+.icondots .swatch:active{transform:scale(.9)}
+.icondots .swatch .tick{opacity:0;transform:scale(.5);transition:opacity .2s,transform .25s cubic-bezier(.32,1.45,.36,1)}
+.icondots .swatch.sel .tick{opacity:1;transform:scale(1)}
 </style></head><body>
 <div id="splash" aria-hidden="true"><div class="stile"><svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.6" r="2.15" fill="currentColor"/><rect x="9.9" y="9.7" width="4.2" height="9.3" rx="1.2" fill="currentColor"/></svg></div><div class="stitle">Imposter</div><div class="sbar"><i></i></div></div>
 
@@ -1104,23 +1139,20 @@ input::placeholder,textarea::placeholder{font-family:var(--font);font-stretch:in
   </div>
   <div class="sheetbody">
    <div class="micro" style="margin:2px 4px 8px">Appearance</div>
-   <div class="seg" id="themeSeg"><span class="thumb"></span><button data-theme-opt="system"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.9v2.6M12 18.5v2.6M2.9 12h2.6M18.5 12h2.6M5.6 5.6l1.85 1.85M16.55 16.55L18.4 18.4M18.4 5.6l-1.85 1.85M7.45 16.55L5.6 18.4"/></svg>System</button><button data-theme-opt="light"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg>Light</button><button data-theme-opt="dark"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 1 1 9.4 3.6a7.2 7.2 0 0 0 11 11z"/></svg>Dark</button></div>
-   <div class="micro" style="margin:18px 4px 8px">Accent colour</div>
-   <div class="glass group accentbox">
-    <div class="swatches" id="accentSwatches"></div>
-    <div class="wheelrow">
-     <div id="accentWheel" role="slider" aria-label="Custom accent colour wheel"><div id="wheelThumb"></div></div>
-     <div class="accentmeta">
-      <div class="accentpreview"><span class="adot"></span><span id="accentName">Red</span><span class="ahex" id="accentHex">#FF3B30</span></div>
-      <label for="accentSat">Saturation</label><input type="range" class="colourslider" id="accentSat" min="40" max="100" value="100">
-      <label for="accentLight">Brightness</label><input type="range" class="colourslider" id="accentLight" min="28" max="68" value="50">
-     </div>
-    </div>
+   <div class="prevcard" aria-hidden="true">
+    <div class="previcon"><svg width="52" height="52" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="2.25" fill="currentColor"/><rect x="10.13" y="10.75" width="3.74" height="9" rx=".96" fill="currentColor"/></svg></div>
+    <button class="prevbtn" tabindex="-1">Start game</button>
+    <div class="prevrow"><span>Timer</span><div class="switch on" id="prevSwitch"></div></div>
+    <div class="prevrow"><span>Players</span><span class="prevstep"><b>−</b><span id="prevPlayers">5</span><b>+</b></span></div>
    </div>
-   <div class="micro" style="margin:18px 4px 8px">App icon</div>
-   <div class="glass group iconbox"><div class="icongrid" id="iconGrid" role="radiogroup" aria-label="App icon"></div>
-    <button class="iconconfirm" id="btn-icon-confirm" disabled>Confirm</button></div>
-   <div class="iconnote" style="margin:8px 4px 0;font-size:12px;line-height:1.45;color:var(--label2)">The home-screen icon updates after Confirm.</div>
+   <div class="micro" style="margin:20px 4px 10px">Accent colour</div>
+   <div class="accentdots" id="accentSwatches"></div>
+   <div class="wheelpanel" id="wheelPanel"><div><div id="accentWheel" role="slider" aria-label="Custom accent colour wheel"><div id="wheelThumb"></div></div></div></div>
+   <div class="micro" style="margin:20px 4px 10px">App icon</div>
+   <div class="iconpick"><div class="bigicon"><svg width="52" height="52" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="2.25" fill="currentColor"/><rect x="10.13" y="10.75" width="3.74" height="9" rx=".96" fill="currentColor"/></svg></div><div class="icondots" id="iconGrid" role="radiogroup" aria-label="App icon colour"></div></div>
+   <div class="iconnote" style="margin:8px 4px 0;font-size:12px;line-height:1.45;color:var(--label2)">The home-screen icon updates right away.</div>
+   <div class="micro" style="margin:20px 4px 10px">Theme</div>
+   <div class="seg" id="themeSeg"><span class="thumb"></span><button data-theme-opt="system"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.9v2.6M12 18.5v2.6M2.9 12h2.6M18.5 12h2.6M5.6 5.6l1.85 1.85M16.55 16.55L18.4 18.4M18.4 5.6l-1.85 1.85M7.45 16.55L5.6 18.4"/></svg>System</button><button data-theme-opt="light"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg>Light</button><button data-theme-opt="dark"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 1 1 9.4 3.6a7.2 7.2 0 0 0 11 11z"/></svg>Dark</button></div>
    <div class="micro" style="margin:18px 4px 8px">Game</div>
    <div class="glass group">
     <div class="rowline hasicon"><span class="rowicon" style="background:#ff6482"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.05-4.05L16.4 4.6a2.12 2.12 0 0 1 3 3L8.05 18.95z"/><path d="M14.4 6.6l3 3"/></svg></span><div class="grow"><div class="t">Drawing mode</div></div><div class="switch" id="sw-drawing" role="switch" aria-checked="false"></div></div>
@@ -1190,10 +1222,11 @@ var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
-var S={players:6,imposters:1,whites:0,mrWhiteMode:false,modeDefaultV432:true,timer:3,timerOn:true,pack:-1,hints:false,drawing:false,sound:true,haptics:true,credit:true,appIcon:"classic",launcherIcon:"IconDefault",theme:"system",accent:"red",accentHex:"#ff3b30",accentHue:3,accentSat:100,accentLight:59,names:[],scores:{},rounds:0};
+var S={players:6,imposters:1,whites:0,mrWhiteMode:false,modeDefaultV432:true,timer:3,timerOn:true,pack:-1,hints:false,drawing:false,sound:true,haptics:true,credit:true,appIcon:"classic",iconColor:"red",launcherIcon:"IconDefault",theme:"system",accent:"red",accentHex:"#ff3b30",accentHue:3,accentSat:100,accentLight:59,names:[],scores:{},rounds:0};
 try{var saved=JSON.parse(localStorage.getItem("imposter2")||"null");if(saved){for(var k in saved)S[k]=saved[k];if(typeof saved.mrWhiteMode!=="boolean"&&typeof saved.whites==="number")S.mrWhiteMode=saved.whites>=1;if(!saved.modeDefaultV432){S.mrWhiteMode=false;S.whites=0;S.modeDefaultV432=true;}
 /*v4.43: Custom icon removed; saved custom/unknown migrates to Default*/
 if(S.appIcon!=="accent"&&S.appIcon!=="classic")S.appIcon="classic";
+if(!saved.iconColor){S.iconColor=S.appIcon==="accent"?(["blue","indigo","purple","pink","red","orange","green","teal"].indexOf(S.accent)>=0?S.accent:"red"):"red";}
 /*v4.46: applied launcher alias; absent (pre-alias builds) = IconDefault actually on home screen*/
 if(["IconDefault","IconAccentBlue","IconAccentIndigo","IconAccentPurple","IconAccentPink","IconAccentRed","IconAccentOrange","IconAccentGreen","IconAccentTeal"].indexOf(S.launcherIcon)<0)S.launcherIcon="IconDefault";
 delete S.customIconI;delete S.customIconBg;
@@ -1519,11 +1552,11 @@ document.querySelectorAll("[data-mode]").forEach(function(b){
 });
 /* ---------- settings sheet ---------- */
 var sheetTimer=null;
-function openSheet(){if(typeof discardStagedIcon==="function")discardStagedIcon();var w=$("sheetWrap"),sh=$("settingsSheet");
+function openSheet(){try{updatePreview();}catch(e){}var w=$("sheetWrap"),sh=$("settingsSheet");
  clearTimeout(sheetTimer);w.classList.remove("closing");sh.classList.remove("dragging");sh.style.transform="";
  w.setAttribute("aria-hidden","false");segThumb("themeSeg");
  requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.add("open");});});}
-function closeSheet(){if(typeof discardStagedIcon==="function")discardStagedIcon();var w=$("sheetWrap"),sh=$("settingsSheet");
+function closeSheet(){try{updatePreview();}catch(e){}var w=$("sheetWrap"),sh=$("settingsSheet");
  if(!w.classList.contains("open")&&!w.classList.contains("closing"))return;
  clearTimeout(sheetTimer);
  w.classList.add("closing");w.classList.remove("open");w.setAttribute("aria-hidden","true");
@@ -2042,44 +2075,19 @@ function applyAccent(){var hex=accentHexNow(),a=hexRgb(hex),st=document.document
  document.querySelectorAll("[data-accent]").forEach(function(b){
    var on=b.getAttribute("data-accent")===S.accent;b.classList.toggle("sel",on);b.setAttribute("aria-checked",on?"true":"false");
    ACCENTS.forEach(function(p){if(p[0]===b.getAttribute("data-accent")){var px=resolvedTheme()==="dark"?p[3]:p[2];b.style.background=px;b.style.setProperty("--sw",px);}});});
- var nm=$("accentName"),hx=$("accentHex");
- if(nm){var label="Custom";ACCENTS.forEach(function(p){if(p[0]===S.accent)label=p[1]});nm.textContent=label;}
- if(hx)hx.textContent=hex.toUpperCase();
  var th=$("wheelThumb");
  if(th){var rad=(S.accentHue||0)*Math.PI/180;th.style.left=(50+37.8*Math.sin(rad))+"%";th.style.top=(50-37.8*Math.cos(rad))+"%";}
- var sat=$("accentSat"),lit=$("accentLight");
- if(sat){sat.value=S.accentSat;sat.style.setProperty("--sat-from",hslHex(S.accentHue,0,S.accentLight));sat.style.setProperty("--sat-to",hslHex(S.accentHue,100,S.accentLight));sat.style.setProperty("--thumb",hex);}
- if(lit){lit.value=S.accentLight;lit.style.setProperty("--light-mid",hslHex(S.accentHue,S.accentSat,50));lit.style.setProperty("--thumb",hex);}
- try{if(typeof renderIconConfirm==="function")renderIconConfirm();}catch(e){}}
-
-/* v4.39: take over range dragging. Native range drags inside the scrolling
-   settings sheet were being stolen by sheet scroll / touch guards on device,
-   so compute the value from pointer position ourselves (drag + tap-on-track). */
-function bindColourSlider(el,onVal){
- if(!el||el._bound)return;el._bound=true;
- var dragging=false;
- function setFromX(clientX){
-  var r=el.getBoundingClientRect();if(!r.width)return;
-  var min=+el.min||0,max=+el.max||100;
-  var ratio=Math.max(0,Math.min(1,(clientX-r.left)/r.width));
-  var v=Math.round(min+ratio*(max-min));
-  if(String(el.value)!==String(v))el.value=v;
-  onVal(v);
- }
- el.addEventListener("pointerdown",function(e){dragging=true;try{el.setPointerCapture(e.pointerId)}catch(err){}e.preventDefault();e.stopPropagation();setFromX(e.clientX);});
- el.addEventListener("pointermove",function(e){if(dragging){e.preventDefault();e.stopPropagation();setFromX(e.clientX);}});
- ["pointerup","pointercancel"].forEach(function(ev){el.addEventListener(ev,function(e){if(dragging){dragging=false;e.preventDefault();e.stopPropagation();}});});
- el.addEventListener("touchstart",function(e){e.stopPropagation();},{passive:true});
- el.addEventListener("touchmove",function(e){e.stopPropagation();},{passive:true});
- el.addEventListener("input",function(e){onVal(+e.target.value);});
- el.addEventListener("change",function(e){onVal(+e.target.value);});
+ var wd=document.querySelector(".wheeldot");if(wd){wd.classList.toggle("sel",S.accent==="custom");wd.setAttribute("aria-checked",S.accent==="custom"?"true":"false");}
+ try{updatePreview();}catch(e){}
 }
+
 function setCustomAccent(){S.accent="custom";S.accentHex=hslHex(S.accentHue,S.accentSat,S.accentLight);save();applyAccent();}
 function renderAccentUI(){var box=$("accentSwatches");if(!box)return;
  box.innerHTML=ACCENTS.map(function(p){var hex=resolvedTheme()==="dark"?p[3]:p[2];
-  return '<button class="swatch" data-accent="'+p[0]+'" role="radio" aria-label="'+p[1]+' accent" style="background:'+hex+';--sw:'+hex+'"></button>'}).join("");
+  return '<button class="swatch" data-accent="'+p[0]+'" role="radio" aria-label="'+p[1]+' accent" style="background:'+hex+';--sw:'+hex+'"><span class="tick">✓</span></button>'}).join("")
+  +'<button class="swatch wheeldot" id="wheelDot" role="radio" aria-label="Custom accent colour"><span class="tick">✓</span></button>';
  box.querySelectorAll("[data-accent]").forEach(function(b){b.addEventListener("click",function(){
-   S.accent=b.getAttribute("data-accent");save();applyAccent();try{sfx("tap");buzz(8);}catch(e){}});});
+   S.accent=b.getAttribute("data-accent");save();applyAccent();var wp=$("wheelPanel");if(wp)wp.classList.remove("open");try{sfx("tap");buzz(8);}catch(e){}});});
  var wheel=$("accentWheel"),drag=false;
  function wheelHue(e){var r=wheel.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
    var dx=e.clientX-cx,dy=e.clientY-cy;
@@ -2087,8 +2095,7 @@ function renderAccentUI(){var box=$("accentSwatches");if(!box)return;
  wheel.addEventListener("pointerdown",function(e){drag=true;try{wheel.setPointerCapture(e.pointerId)}catch(err){}e.preventDefault();wheelHue(e);});
  wheel.addEventListener("pointermove",function(e){if(drag)wheelHue(e);});
  ["pointerup","pointercancel"].forEach(function(ev){wheel.addEventListener(ev,function(){drag=false;});});
- bindColourSlider($("accentSat"),function(v){S.accentSat=v;setCustomAccent();});
- bindColourSlider($("accentLight"),function(v){S.accentLight=v;setCustomAccent();});
+ var wd=$("wheelDot");if(wd)wd.addEventListener("click",function(){var wp=$("wheelPanel");if(wp)wp.classList.toggle("open");try{sfx("tap");buzz(8);}catch(e){}});
 }
 
 /* ---------- v4.46 app icon: Default + Accent, real alias switching, confirm-gated ---------- */
@@ -2098,48 +2105,32 @@ function nearestAccentAlias(){var a=hexHsl(accentHexNow()),best=ACCENT_ALIASES[0
  ACCENT_ALIASES.forEach(function(p){var b=hexHsl(p[2]),dh=Math.abs(a[0]-b[0]);dh=Math.min(dh,360-dh);
   var d=dh*dh+Math.pow((a[1]-b[1])*0.35,2)+Math.pow((a[2]-b[2])*0.35,2);if(d<bd){bd=d;best=p;}});
  return best[1];}
-var stagedIconChoice=null;
-function stagedChoice(){return stagedIconChoice||S.appIcon}
-function desiredLauncherIcon(){return stagedChoice()==="accent"?nearestAccentAlias():"IconDefault"}
-function iconDirty(){return stagedChoice()!==S.appIcon||desiredLauncherIcon()!==S.launcherIcon}
-function applyAppIconLogo(){var st=document.documentElement.style;
- st.setProperty("--logo-bg","#000000","important");
- st.setProperty("--logo-i",S.appIcon==="accent"?"var(--accent)":"#ff3b30","important");}
-function applyLauncherIcon(iHex,bgHex){
- try{if(window.Android&&Android.applyLauncherIcon)Android.applyLauncherIcon(iHex,bgHex);}catch(e){}}
-function renderIconConfirm(){var btn=$("btn-icon-confirm");
- if(btn){var dirty=false;try{dirty=iconDirty();}catch(e){}
-  btn.disabled=!dirty;btn.classList.toggle("show",dirty);btn.setAttribute("aria-hidden",dirty?"false":"true");}}
-function discardStagedIcon(){stagedIconChoice=null;renderIconUI();}
-function buildIconConfirm(){var btn=$("btn-icon-confirm");
- if(!btn||btn._built)return;btn._built=true;
- btn.addEventListener("click",function(){
-  if(!iconDirty())return;
-  S.appIcon=stagedChoice();S.launcherIcon=desiredLauncherIcon();stagedIconChoice=null;
-  save();applyAppIconLogo();renderIconUI();
-  try{if(window.Android&&Android.setAppIcon)Android.setAppIcon(S.launcherIcon);}catch(e){}
-  if(S.appIcon==="classic")applyLauncherIcon("#ff3b30","#000000");
-  else applyLauncherIcon(accentHexNow(),"#000000");
-  try{sfx("good");buzz(14);}catch(e){}});}
+function applyAppIconLogo(){var st=document.documentElement.style;st.setProperty("--logo-bg","#000000","important");st.setProperty("--logo-i",iconHex(),"important");}
+function applyLauncherIcon(iHex,bgHex){try{if(window.Android&&Android.applyLauncherIcon)Android.applyLauncherIcon(iHex,bgHex);}catch(e){}}
+function iconHex(){var m={blue:"#0a84ff",indigo:"#5e5ce6",purple:"#bf5af2",pink:"#ff375f",red:"#ff453a",orange:"#ff9f0a",green:"#30d158",teal:"#40c8e0"};return m[S.iconColor]||"#ff453a"}
+function applyIconChoice(color){
+ S.iconColor=color;S.appIcon=color==="red"?"classic":"accent";
+ var alias="IconDefault";ACCENT_ALIASES.forEach(function(p){if(p[0]===color)alias=p[1];});
+ S.launcherIcon=alias;
+ save();applyAppIconLogo();renderIconUI();
+ try{if(window.Android&&Android.setAppIcon)Android.setAppIcon(S.launcherIcon);}catch(e){}
+ applyLauncherIcon(iconHex(),"#000000");
+ try{updatePreview();}catch(e){}}
+function updatePreview(){var pp=$("prevPlayers");if(pp)pp.textContent=S.players;
+ var ps=$("prevSwitch");if(ps)ps.classList.toggle("on",!!S.timerOn);}
 function renderIconUI(){var box=$("iconGrid");if(!box)return;
  if(!box._built){box._built=true;
-  box.innerHTML=APP_ICONS.map(function(p){
-   var fg=p[0]==="classic"?"#ff3b30":"var(--accent)";
-   return '<button class="iconchoice" data-icon="'+p[0]+'" role="radio" aria-label="'+p[1]+' app icon">'
-    +'<span class="itile" style="background:#000000;color:'+fg+'">'
-    +'<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.5" r="2.25" fill="currentColor"/><rect x="10.13" y="10.75" width="3.74" height="9" rx=".96" fill="currentColor"/></svg></span>'
-    +'<span class="ilabel">'+p[1]+'</span></button>'}).join("");
-  box.querySelectorAll("[data-icon]").forEach(function(b){b.addEventListener("click",function(){
-   var name=b.getAttribute("data-icon");
-   stagedIconChoice=name;
-   renderIconUI();
+  var order=["red","blue","indigo","purple","pink","orange","green","teal"];
+  box.innerHTML=order.map(function(name){var hex="#ff453a";ACCENT_ALIASES.forEach(function(p){if(p[0]===name)hex=p[2];});
+   return '<button class="swatch" data-iconcolor="'+name+'" role="radio" aria-label="'+name+' app icon" style="background:'+hex+'"><span class="tick">✓</span></button>'}).join("");
+  box.querySelectorAll("[data-iconcolor]").forEach(function(b){b.addEventListener("click",function(){
+   applyIconChoice(b.getAttribute("data-iconcolor"));
    try{sfx("tap");buzz(10);}catch(e){}
   });});
  }
- box.querySelectorAll("[data-icon]").forEach(function(b){
-  var on=b.getAttribute("data-icon")===stagedChoice();
+ box.querySelectorAll("[data-iconcolor]").forEach(function(b){
+  var on=b.getAttribute("data-iconcolor")===(S.iconColor||"red");
   b.classList.toggle("sel",on);b.setAttribute("aria-checked",on?"true":"false");});
- buildIconConfirm();renderIconConfirm();
 }
 if(!window.__noSelectGuard){window.__noSelectGuard=true;
  document.addEventListener("contextmenu",function(e){var t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"))return;e.preventDefault();});}
