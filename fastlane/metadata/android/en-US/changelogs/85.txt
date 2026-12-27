@@ -1,0 +1,1 @@
+Hints are now one word that is somewhat related to the secret word: helpful, not obvious.

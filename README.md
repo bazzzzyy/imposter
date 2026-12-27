@@ -28,15 +28,15 @@ I play this game a lot with my friends, but the other Imposter apps just aren't 
 
 | Setup | Players | Imposters |
 |---|---|---|
-| <img src="docs/screenshots/setup-v477.jpg" width="200" alt="Setup screen, sections collapsed"> | <img src="docs/screenshots/players-v477.jpg" width="200" alt="Players expanded with names"> | <img src="docs/screenshots/imposters-v477.jpg" width="200" alt="Imposters expanded"> |
+| <img src="docs/screenshots/setup-v478.jpg" width="200" alt="Setup screen, sections collapsed"> | <img src="docs/screenshots/players-v478.jpg" width="200" alt="Players expanded with names"> | <img src="docs/screenshots/imposters-v478.jpg" width="200" alt="Imposters expanded"> |
 
 | Topic (1,100 words) | Tap your name | Appearance preview |
 |---|---|---|
-| <img src="docs/screenshots/topic-v477.jpg" width="200" alt="Topic picker grid"> | <img src="docs/screenshots/reveal-v477.jpg" width="200" alt="Tap your name to see your card"> | <img src="docs/screenshots/appearance-v477.jpg" width="200" alt="Appearance settings with live mini preview"> |
+| <img src="docs/screenshots/topic-v478.jpg" width="200" alt="Topic picker grid"> | <img src="docs/screenshots/reveal-v478.jpg" width="200" alt="Tap your name to see your card"> | <img src="docs/screenshots/appearance-v478.jpg" width="200" alt="Appearance settings with live mini preview"> |
 
 | Discuss & rotation | Voting | Game settings |
 |---|---|---|
-| <img src="docs/screenshots/discuss-v477.jpg" width="200" alt="Discuss screen, clockwise rotation"> | <img src="docs/screenshots/voting-v477.jpg" width="200" alt="Tap your name to vote, any order"> | <img src="docs/screenshots/settings-v477.jpg" width="200" alt="Voting and rotation settings"> |
+| <img src="docs/screenshots/discuss-v478.jpg" width="200" alt="Discuss screen, clockwise rotation"> | <img src="docs/screenshots/voting-v478.jpg" width="200" alt="Tap your name to vote, any order"> | <img src="docs/screenshots/settings-v478.jpg" width="200" alt="Voting and rotation settings"> |
 
 ## Features
 
