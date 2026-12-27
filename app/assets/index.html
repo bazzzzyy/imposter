@@ -930,9 +930,9 @@ button,.pack,.stepbtn,.seg button,.switch,.iconchoice,.voterow{touch-action:mani
 .face.back.civ,.face.back.bad,.face.back.white,.face.back.blank{
 box-shadow:inset 0 0 0 1.5px rgba(120,120,128,.18),0 18px 40px rgba(0,0,0,.28)!important}
 .flip{box-shadow:none!important}
-/* Role face stays blurred + desaturated behind the foil until the reveal
-   threshold, so a small scratch shows neither colour nor readable text. */
-.flip:not(.revealed) .face.back{filter:blur(18px) saturate(.15)}
+/* Role face stays lightly blurred + desaturated behind the foil until the
+   reveal threshold: word/hint readable through the scratch, role colour muted. */
+.flip:not(.revealed) .face.back{filter:blur(3.5px) saturate(.25)}
 .flip .face.back{transition:filter .45s cubic-bezier(.32,.72,0,1)}
 .flip.revealed .face.back{filter:none}
 /* Role glow fades in ONLY once revealed — never before/during scratching. */
@@ -972,12 +972,11 @@ box-shadow:inset 0 0 0 1.5px rgba(120,120,128,.18),0 18px 40px rgba(0,0,0,.28)!i
   <div class="acc" id="acc-roles">
    <div class="acchead" data-acc="roles" role="button" aria-expanded="false" aria-label="Roles">
     <h2>Roles</h2><span class="accval" id="accRolesVal"></span>
+    <div class="stepper"><button data-step="imposters:-1" aria-label="Fewer imposters"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><div class="val" id="v-imposters">1</div><button data-step="imposters:1" aria-label="More imposters"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
     <span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5L12 16l6.5-6.5"/></svg></span>
    </div>
    <div class="accbody"><div class="accinner">
    <div class="glass group">
-   <div class="rowline hasicon"><span class="rowicon" style="background:var(--accent-tint)"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.8 6.2c2.75-1.25 5.45-1.85 8.2-1.85s5.45.6 8.2 1.85c-.3 6.1-2.25 10.7-8.2 12.4C6.05 16.9 4.1 12.3 3.8 6.2z"/><path d="M7.3 10.6c.85-.75 2.1-.75 2.95 0M13.75 10.6c.85-.75 2.1-.75 2.95 0"/></svg></span><div class="grow"><div class="t">Imposters</div></div>
-   <div class="stepper"><button data-step="imposters:-1"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><div class="val" id="v-imposters">1</div><button data-step="imposters:1"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
    <div class="rowline hasicon"><span class="rowicon" style="background:#ff9500"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 18.4h5.6M10.2 21h3.6"/><path d="M12 3.4a6.1 6.1 0 0 1 3.9 10.8c-.65.55-1 1.15-1.15 2h-5.5c-.15-.85-.5-1.45-1.15-2A6.1 6.1 0 0 1 12 3.4z"/></svg></span><div class="grow"><div class="t">Hints</div></div><div class="switch" id="sw-hints" role="switch" aria-checked="false"></div></div>
    <div class="rowline hasicon"><span class="rowicon" style="background:#248a3d"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.7"/><path d="M4.9 20.2c.85-3.7 3.65-5.5 7.1-5.5s6.25 1.8 7.1 5.5"/></svg></span><div class="grow"><div class="t">Civilians</div></div><div class="val" id="v-civs" style="font-size:17px;font-weight:600;min-width:36px;text-align:center;padding-right:6px">4</div></div>
   </div>
@@ -996,10 +995,10 @@ box-shadow:inset 0 0 0 1.5px rgba(120,120,128,.18),0 18px 40px rgba(0,0,0,.28)!i
   <div class="acc" id="acc-timer">
    <div class="acchead" data-acc="timer" role="button" aria-expanded="false" aria-label="Timer">
     <h2>Timer</h2><span class="accval" id="accTimerVal"></span>
+    <div class="switch on" id="sw-timer" role="switch" aria-checked="true" aria-label="Discussion timer"></div>
     <span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5L12 16l6.5-6.5"/></svg></span>
    </div>
    <div class="accbody"><div class="accinner">
-   <div class="glass group"><div class="rowline hasicon" id="timerRow"><span class="rowicon" style="background:#ff9500"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></svg></span><div class="grow"><div class="t">Discussion timer</div></div><div class="switch on" id="sw-timer" role="switch" aria-checked="true"></div></div></div>
    <div id="timerArea">
    <div class="micro" style="margin:2px 4px 8px">Duration</div>
    <div class="seg" id="timerSeg"></div>
@@ -1414,9 +1413,9 @@ function renderSetup(){
  segThumb("timerSeg");segThumb("themeSeg");segThumb("modeSeg");
  if(_timerRebuilt)document.querySelectorAll("[data-timer]").forEach(function(b){
    b.addEventListener("click",function(){if(!S.timerOn)return;S.timer=+b.getAttribute("data-timer");sfx("tap");buzz(8);save();renderSetup();});});
- var _arv=$("accRolesVal");if(_arv)_arv.textContent=S.imposters+" Imposter"+(S.imposters===1?"":"s")+(S.whites===1?" · Mr. White":"")+(S.hints?" · hints":"");
+ var _arv=$("accRolesVal");if(_arv){var _rv=[];if(S.whites===1)_rv.push("Mr. White");if(S.hints)_rv.push("hints");_arv.textContent=_rv.join(" · ");_arv.style.display=_rv.length?"":"none";}
  var _atv=$("accTopicVal");if(_atv)_atv.textContent=S.pack===-1?"Mixed":PACKS[S.pack].name;
- var _atmr=$("accTimerVal");if(_atmr)_atmr.textContent=S.timerOn?S.timer+"m":"Off";
+ var _atmr=$("accTimerVal");if(_atmr)_atmr.textContent=S.timer+"m";
  var ss=$("startSummary");
  if(ss)ss.innerHTML=S.players+" players · "+roleText+"<br>"+(S.pack===-1?"Mixed topics":esc(PACKS[S.pack].name))+" · "+(S.timerOn?S.timer+" minute timer":"No timer")+(S.hints?" · hints on":"")+(S.drawing?" · drawing mode":"");
  save();
@@ -1441,7 +1440,7 @@ function openAcc(name,force){
 }
 document.querySelectorAll("[data-acc]").forEach(function(head){
  head.addEventListener("click",function(e){
-   if(e.target.closest&&e.target.closest(".stepper"))return;
+   if(e.target.closest&&e.target.closest(".stepper,.switch"))return;
    openAcc(head.getAttribute("data-acc"));
    try{sfx("tap");buzz(8);}catch(err){}
  });
@@ -1473,6 +1472,7 @@ function stepChange(key,delta,el){
 document.querySelectorAll("[data-step]").forEach(function(b){
  function doStep(){
    var p=b.getAttribute("data-step").split(":");
+   openAcc(p[0]==="players"?"players":"roles",true);
    var _before=S[p[0]];
    stepChange(p[0],+p[1],b);
    renderSetup();
@@ -1495,6 +1495,7 @@ document.querySelectorAll("[data-theme-opt]").forEach(function(b){
 [["sw-hints","hints"],["sw-drawing","drawing"],["sw-sound","sound"],["sw-haptics","haptics"],["sw-credit","credit"],["sw-timer","timerOn"]].forEach(function(pair){
  $(pair[0]).addEventListener("click",function(){S[pair[1]]=!S[pair[1]];sfx("tap");buzz(10);renderSetup();});
 });
+$("sw-timer").addEventListener("click",function(){if(S.timerOn)openAcc("timer",true);});
 document.querySelectorAll("[data-mode]").forEach(function(b){
  b.addEventListener("click",function(){
   var wantWhite=b.getAttribute("data-mode")==="mrwhite";
