@@ -1,0 +1,40 @@
+{
+  "repo": {
+    "timestamp": 1798382684000
+  },
+  "packages": {
+    "com.shahbaz.imposter": {
+      "metadata": {
+        "lastUpdated": 1798382684000
+      },
+      "versions": {
+        "97891eadffa4bc4d7031d4ac5cfb266e5563b3684376af514209102017e8eb21": {
+          "added": 1798382684000,
+          "file": {
+            "name": "/com.shahbaz.imposter_83.apk",
+            "sha256": "97891eadffa4bc4d7031d4ac5cfb266e5563b3684376af514209102017e8eb21",
+            "size": 495541
+          },
+          "manifest": {
+            "versionName": "4.76",
+            "versionCode": 83,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 34
+            },
+            "signer": {
+              "sha256": [
+                "ada68cf1b5794202e989889b01ae9e3fba390f63c4c90323c6eb78cc939a8c3a"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.VIBRATE"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

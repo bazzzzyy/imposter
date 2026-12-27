@@ -1045,6 +1045,43 @@ input::placeholder,textarea::placeholder{font-family:var(--font);font-stretch:in
 .votercard .vlabel{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .votercard .vname{font-size:34px;line-height:38px;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
 .votercard.off{display:none}
+
+/* v4.75 pick-your-name reveal + who-voted-who */
+#revealPick{flex:1;min-height:0;display:flex;flex-direction:column}
+#revealPick.off,#revealCardWrap.off{display:none}
+#revealCardWrap{flex:1;min-height:0;display:flex;flex-direction:column}
+.picktitle{font-size:32px;line-height:38px;font-weight:800;letter-spacing:-.02em;margin:2px 0 4px}
+.picksub{color:var(--label2);font-size:15px;margin:0 0 14px}
+.pickscroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 4px 14px}
+.pickgrid{display:grid;grid-template-columns:1fr;gap:10px}
+.pickrow{display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 14px;cursor:pointer;
+ font-weight:600;font-size:18px;letter-spacing:-.01em;text-align:left;color:var(--label);font-family:inherit;
+ border-radius:20px;border:none;background:var(--card);box-shadow:none;min-width:0;width:100%;
+ transition:transform .3s cubic-bezier(.32,1.4,.36,1),opacity .3s ease}
+.pickrow:active{transform:scale(.98)}
+.pickrow .avatar{width:42px;height:42px;font-size:16px;flex:none}
+.pickrow span.nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pickrow .check{width:28px;height:28px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+ background:var(--fill);color:#fff}
+.pickrow .check svg{opacity:0;transform:scale(.4);transition:all .3s cubic-bezier(.32,1.5,.36,1)}
+.pickrow.seen{opacity:.42;pointer-events:none}
+.pickrow.seen .check{background:var(--accent)}
+.pickrow.seen .check svg{opacity:1;transform:scale(1)}
+#btn-reveal-back.off{display:none}
+.ballothead{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--label2);
+ text-align:center;margin:18px 0 10px}
+.ballotlist{display:grid;grid-template-columns:1fr;gap:8px;width:100%;max-width:460px;margin:0 auto}
+.ballotrow{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:18px;
+ padding:8px 12px;font-size:16px;font-weight:600;min-width:0;text-align:left}
+.ballotrow .avatar{width:32px;height:32px;font-size:13px;flex:none}
+.ballotrow .bnm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ballotrow .barrow{flex:none;color:var(--accent);font-weight:800}
+.ballotrow .btgt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:42%}
+.ballotrow.hot{background:var(--accent-tint)}
+.ballotrow.hot .btgt{color:var(--accent)}
+#elimBallots{width:100%;max-height:38dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 8px}
+#elimBallots.off{display:none}
+#voteGrid .ballotlist{max-width:none}
 </style></head><body>
 <div id="splash" aria-hidden="true"><div class="stile"><svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.6" r="2.15" fill="currentColor"/><rect x="9.9" y="9.7" width="4.2" height="9.3" rx="1.2" fill="currentColor"/></svg></div><div class="stitle">Imposter</div><div class="sbar"><i></i></div></div>
 
@@ -1112,12 +1149,19 @@ input::placeholder,textarea::placeholder{font-family:var(--font);font-stretch:in
 <section class="screen" id="scr-reveal">
  <div class="nav"><span class="brand"><span class="mark"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.6" r="2.15" fill="currentColor"/><rect x="9.9" y="9.7" width="4.2" height="9.3" rx="1.2" fill="currentColor"/></svg></span>Imposter</span><span class="navright"><span class="stepcount">Secret roles</span><button class="iconbtn glass-soft" data-settings aria-label="Settings"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h11M19.5 17H20"/><circle cx="15.2" cy="7" r="2.1"/><circle cx="9.7" cy="12" r="2.1"/><circle cx="17.2" cy="17" r="2.1"/></svg></button></span></div>
  <div class="dots" id="revealDots"></div>
- <div class="passlabel">Pass the phone to</div><div class="passname" id="revealName"></div>
+ <div id="revealPick">
+  <div class="picktitle">Tap your name</div>
+  <p class="picksub" id="pickSub"></p>
+  <div class="pickscroll"><div class="pickgrid" id="pickGrid"></div></div>
+ </div>
+ <div id="revealCardWrap" class="off">
+ <div class="passlabel">Your card</div><div class="passname" id="revealName"></div>
  <div class="flipwrap"><div class="flip" id="flipCard">
   <div class="face front"><span class="heroicon"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 12S6.1 5.6 12 5.6 21.4 12 21.4 12 17.9 18.4 12 18.4 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div class="facehead">Your secret role</div></div>
   <div class="face back" id="flipBack"></div><canvas id="scratchCanvas" aria-label="Scratch to reveal your role"></canvas><div class="scratchpct" id="scratchPct">Scratch</div>
  </div></div>
- <div class="dock glass"><button class="btn" id="btn-reveal-next" disabled>I got it — pass it on</button></div>
+ </div>
+ <div class="dock glass"><button class="btn secondary off" id="btn-reveal-back"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>Back</button><button class="btn" id="btn-reveal-next" disabled>Tap your name</button></div>
 </section>
 
 <section class="screen" id="scr-draw">
@@ -1157,7 +1201,8 @@ input::placeholder,textarea::placeholder{font-family:var(--font);font-stretch:in
 <section class="screen" id="scr-elim">
  <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden">
  <div class="elim" id="elimIcon"></div><div class="banner" id="elimTitle"></div>
- <div class="center muted" id="elimSub" style="font-size:17px"></div></div>
+ <div class="center muted" id="elimSub" style="font-size:17px"></div>
+ <div id="elimBallots" class="off"></div></div>
  <div class="dock glass"><button class="btn" id="btn-elim-next">Continue</button></div>
 </section>
 
@@ -1620,7 +1665,17 @@ function openSheet(){sheetPausedTimer=false;if(typeof timerInt!=="undefined"&&ti
  clearTimeout(sheetTimer);w.classList.remove("closing");sh.classList.remove("dragging");sh.style.transform="";
  w.setAttribute("aria-hidden","false");segThumb("themeSeg");
  requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.add("open");});});}
-function closeSheet(){try{if(window.__resetStagedIcon)window.__resetStagedIcon();updatePreview();}catch(e){}var w=$("sheetWrap"),sh=$("settingsSheet");
+function closeSheet(){try{if(window.__resetStagedIcon)window.__resetStagedIcon();updatePreview();}catch(e){}
+ /* v4.75: a voting-mode change in Settings applies to the current game.
+    If the vote screen is up in the old mode, rebuild it in the new mode
+    (partial pass-&-play tally discarded) instead of keeping the snapshot. */
+ try{
+   var voteScr=$("scr-vote");
+   if(G&&voteScr&&voteScr.classList.contains("on")&&G._voteModeRendered&&G._voteModeRendered!==S.voteMode){
+     G.voteState=null;G.selected=-1;renderVote();
+   }
+ }catch(e){}
+ var w=$("sheetWrap"),sh=$("settingsSheet");
  if(!w.classList.contains("open")&&!w.classList.contains("closing"))return;
  if(sheetPausedTimer&&typeof paused!=="undefined"){paused=sheetWasPaused;sheetPausedTimer=false;var tc2=$("timerCard");if(tc2)tc2.classList.toggle("paused",paused);}
  clearTimeout(sheetTimer);
@@ -1672,6 +1727,7 @@ window.__handleBack=function(){
  var w=$("sheetWrap");
  if(w&&w.classList.contains("open")){closeSheet();return true;}
  if(leaveOpen){closeLeaveDialog(true);return true;}
+ if(canRevealBack()){revealBackToPick();return true;}
  if(inGameScreen()){openLeaveDialog();return true;}
  return false;
 };
@@ -1715,11 +1771,11 @@ function startGame(){
  roles=shuffle(roles);
  G={names:names,roles:roles,alive:names.map(function(){return true}),
     pack:pack.name,word:entry[0],decoy:entry[1],hint:entry[2],
-    revealIdx:0,round:1,selected:-1,elim:-1,winner:null,scored:false,whiteGuessed:false,whiteStole:false,
+    revealIdx:-1,revealSeen:names.map(function(){return false}),lastBallots:null,round:1,selected:-1,elim:-1,winner:null,scored:false,whiteGuessed:false,whiteStole:false,
     askIdx:randInt(S.players),drawIdx:0,drawingDone:false,rotation:(S.rotNext==="ccw"?"ccw":"cw")};
  S.rotNext=G.rotation==="cw"?"ccw":"cw";save();
  sfx("flip");buzz(30);
- renderReveal();show("scr-reveal");
+ renderRevealPick();show("scr-reveal");
 }
 $("btn-again").addEventListener("click",startGame);
 $("btn-home").addEventListener("click",function(){step=1;
@@ -1752,16 +1808,60 @@ function populateRoleBehindCoating(i){
  var card=$("flipCard");if(card)card.classList.remove("arming");
  scratch.armed=true;
 }
-function renderReveal(){
- var i=G.revealIdx;
+function revealSeenCount(){return G.revealSeen.filter(Boolean).length}
+function renderRevealDots(current){
+ $("revealDots").innerHTML=G.names.map(function(_,j){
+   return '<div class="dot'+(G.revealSeen[j]?" done":j===current?" now":"")+'"></div>'}).join("");
+}
+/* v4.76 misclick back: only before scratching starts */
+function canRevealBack(){
+ return !!(G&&G.revealIdx>=0&&!G.revealSeen[G.revealIdx]&&typeof scratch!=="undefined"&&!scratch.revealed&&scratch.strokes===0
+   &&$("scr-reveal").classList.contains("on")&&!$("revealCardWrap").classList.contains("off"));
+}
+function revealBackToPick(){
+ if(!canRevealBack())return false;
+ sfx("tap");buzz(8);
+ /* privacy: blank/empty card before name list, do not mark seen */
+ blankRevealCard();scratch.armSeq++;
+ renderRevealPick();
+ return true;
+}
+function renderRevealPick(){
+ /* privacy: blank/empty the card before the name list is shown */
+ blankRevealCard();scratch.armSeq++;G.revealIdx=-1;
+ $("revealCardWrap").classList.add("off");
+ $("revealPick").classList.remove("off");
+ $("btn-reveal-back").classList.add("off");
+ renderRevealDots(-1);
+ var seen=revealSeenCount();
+ $("pickSub").textContent=seen+" of "+G.names.length+" seen";
+ $("pickGrid").innerHTML=G.names.map(function(n,j){
+   return '<button class="pickrow'+(G.revealSeen[j]?" seen":"")+'" data-pick="'+j+'"'+(G.revealSeen[j]?" disabled":"")+'>'
+     +avatarHTML(j,n)+'<span class="nm">'+esc(n)+'</span>'
+     +'<span class="check">'+icon("check",15)+'</span></button>'}).join("");
+ document.querySelectorAll("[data-pick]").forEach(function(b){
+   b.addEventListener("click",function(){
+     var j=+b.getAttribute("data-pick");
+     if(G.revealSeen[j])return;
+     sfx("tap");buzz(10);renderReveal(j);
+   });});
+ var btn=$("btn-reveal-next");btn.disabled=true;
+ btn.textContent=seen===0?"Tap your name":(G.names.length-seen)+" left to see their card";
+}
+function renderReveal(idx){
+ var i=(typeof idx==="number")?idx:G.revealIdx;
+ G.revealIdx=i;
+ $("revealPick").classList.add("off");
+ $("revealCardWrap").classList.remove("off");
+ $("btn-reveal-back").classList.remove("off");
  /* 1. blank card first, synchronously, before anything else changes */
  blankRevealCard();
  var seq=++scratch.armSeq;
  $("revealName").innerHTML=avatarHTML(i,G.names[i],60).replace('class="avatar"','class="avatar" style="margin:0 auto 10px"')+esc(G.names[i]);
- $("revealDots").innerHTML=G.names.map(function(_,j){
-   return '<div class="dot'+(j<i?" done":j===i?" now":"")+'"></div>'}).join("");
+ renderRevealDots(i);
  $("btn-reveal-next").disabled=true;
- $("btn-reveal-next").textContent=i===G.names.length-1?"Everyone\u2019s ready \u2014 begin":"Got it \u2014 pass it on";
+ var lastOne=revealSeenCount()===G.names.length-1;
+ $("btn-reveal-next").textContent=lastOne?"Got it \u2014 begin":"Got it";
  var raf=window.requestAnimationFrame?function(fn){requestAnimationFrame(fn)}:function(fn){setTimeout(fn,16)};
  /* 2. after the blank card has painted, place the opaque coating over it */
  raf(function(){
@@ -1781,6 +1881,7 @@ var scratch={ctx:null,down:false,last:null,revealed:false,armed:false,coated:fal
 function setCard(open){ if(open)revealCard(); }
 function revealCard(){
  if(scratch.revealed||!scratch.armed)return;scratch.revealed=true;scratch.cleared=100;
+ var bb=$("btn-reveal-back");if(bb)bb.classList.add("off");
  var c=$("flipCard");c.classList.add("open");c.classList.add("revealed");
  var cv=$("scratchCanvas");if(cv){cv.classList.remove("instant");cv.classList.remove("hidden-instant");cv.classList.add("done");}
  var pc=$("scratchPct");if(pc)pc.classList.remove("show");
@@ -1866,7 +1967,8 @@ function scratchStart(e,kind){
  if(scratch.revealed||!scratch.armed)return;
  if(scratch.down)return; /* pointer+touch both fire in WebView: one stroke only */
  if(e&&e.preventDefault)e.preventDefault();
- scratch.down=true;scratch.inputKind=kind||"pointer";scratch.strokes++;scratch.last=scratchPos(e);
+ scratch.down=true;scratch.inputKind=kind||"pointer";scratch.strokes++;
+ var bb=$("btn-reveal-back");if(bb)bb.classList.add("off");scratch.last=scratchPos(e);
  scratchStroke(scratch.last,scratch.last);
  var now=Date.now();
  if(now-scratch.lastTick>80){scratch.lastTick=now;buzz(5);}
@@ -1905,10 +2007,13 @@ function scratchEnd(e,kind){
  cv.addEventListener("contextmenu",function(e){e.preventDefault();});
  cv.addEventListener("dragstart",function(e){e.preventDefault();});
 })();
+$("btn-reveal-back").addEventListener("click",function(){revealBackToPick();});
 $("btn-reveal-next").addEventListener("click",function(){
- if($("btn-reveal-next").disabled||!scratch.revealed)return;
- sfx("tap");blankRevealCard();scratch.armSeq++;G.revealIdx++;
- if(G.revealIdx<G.names.length)renderReveal();
+ if($("btn-reveal-next").disabled||!scratch.revealed||G.revealIdx<0)return;
+ sfx("tap");
+ G.revealSeen[G.revealIdx]=true;
+ blankRevealCard();scratch.armSeq++;
+ if(revealSeenCount()<G.names.length)renderRevealPick();
  else if(S.drawing){G.drawIdx=0;startDrawing();}
  else startDiscussion();
 });
@@ -2022,10 +2127,23 @@ function startCountdown(i){
    step--;setTimeout(tickCd,900)}
  tickCd();
 }
+function ballotRowsHTML(ballots,hot){
+ if(!ballots||!ballots.length)return "";
+ return '<div class="ballothead">Who voted who</div><div class="ballotlist">'
+  +ballots.map(function(b){
+    var isHot=hot&&hot.indexOf(b.target)>=0;
+    return '<div class="ballotrow'+(isHot?" hot":"")+'">'
+      +avatarHTML(b.voter,G.names[b.voter])+'<span class="bnm">'+esc(G.names[b.voter])+'</span>'
+      +'<span class="barrow">\u2192</span>'
+      +avatarHTML(b.target,G.names[b.target])+'<span class="btgt">'+esc(G.names[b.target])+'</span></div>'}).join("")
+  +'</div>';
+}
 function renderVote(){
  G.selected=-1;$("btn-eliminate").disabled=true;
  var pass=S.voteMode==="pass";
- if(pass&&!G.voteState)G.voteState={voters:aliveIdx(),idx:0,tally:{},round:1};
+ G._voteModeRendered=S.voteMode;
+ if(!pass)G.voteState=null;
+ if(pass&&!G.voteState)G.voteState={voters:aliveIdx(),idx:0,tally:{},ballots:[],round:1};
  var voter=pass?G.voteState.voters[G.voteState.idx]:-1;
  $("voteTitle").textContent="Who is the Imposter?";
  var vc=$("voterCard");if(pass){vc.className="votercard";vc.innerHTML=avatarHTML(voter,G.names[voter],72)+'<div><div class="vlabel">Your vote</div><div class="vname">'+esc(G.names[voter])+'</div></div>'}else{vc.className="votercard off";vc.innerHTML=""}
@@ -2043,17 +2161,24 @@ function renderVote(){
 $("btn-eliminate").addEventListener("click",function(){
  var i=G.selected;if(i===-2){renderVote();return}if(i<0)return;
  $("btn-eliminate").disabled=true;
- if(S.voteMode!=="pass"){startCountdown(i);return}
- var vs=G.voteState;vs.tally[i]=(vs.tally[i]||0)+1;vs.idx++;
+ if(S.voteMode!=="pass"){G.lastBallots=null;startCountdown(i);return}
+ if(!G.voteState){renderVote();return}
+ var vs=G.voteState;
+ vs.ballots=vs.ballots||[];
+ vs.ballots.push({voter:vs.voters[vs.idx],target:i});
+ vs.tally[i]=(vs.tally[i]||0)+1;vs.idx++;
  if(vs.idx<vs.voters.length){sfx("good");buzz(20);renderVote();return}
- var best=-1,bestN=0,tie=false;
- Object.keys(vs.tally).forEach(function(k){var n=vs.tally[k];if(n>bestN){bestN=n;best=+k;tie=false}else if(n===bestN){tie=true}});
+ var best=-1,bestN=0,tie=false,tied=[];
+ Object.keys(vs.tally).forEach(function(k){var n=vs.tally[k];if(n>bestN){bestN=n;best=+k;tie=false;tied=[+k]}else if(n===bestN){tie=true;tied.push(+k)}});
+ G.lastBallots=vs.ballots.slice();
  G.voteState=null;
  if(tie){sfx("bad");buzz([80,50,80]);
-   G.voteState={voters:aliveIdx(),idx:0,tally:{},round:vs.round+1};
+   G.voteState={voters:aliveIdx(),idx:0,tally:{},ballots:[],round:vs.round+1};
+   G._voteModeRendered=S.voteMode;
    $("voteTitle").textContent="It's a tie";$("voterCard").className="votercard off";$("voterCard").innerHTML="";
    $("voteSub").textContent="Vote again";
-   $("voteGrid").innerHTML="";$("btn-eliminate").textContent="Vote again";$("btn-eliminate").disabled=false;
+   $("voteGrid").innerHTML=ballotRowsHTML(G.lastBallots,tied);
+   $("btn-eliminate").textContent="Vote again";$("btn-eliminate").disabled=false;
    G.selected=-2;return}
  startCountdown(best);
 });
@@ -2073,6 +2198,9 @@ function doEliminate(i){
  }else if(role!=="wht"&&c.bad>0&&c.civ===1){
    $("elimSub").textContent="One Civilian left";
  }
+ var eb=$("elimBallots");
+ if(G.lastBallots&&G.lastBallots.length){eb.className="";eb.innerHTML=ballotRowsHTML(G.lastBallots,[i]);}
+ else{eb.className="off";eb.innerHTML="";}
  show("scr-elim");
 }
 function aliveCounts(){

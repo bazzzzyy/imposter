@@ -14,7 +14,7 @@
       }
     },
     "address": "https://bazzzzyy.github.io/imposter/fdroid/repo",
-    "timestamp": 1798380445000,
+    "timestamp": 1798382684000,
     "categories": {
       "Games": {
         "name": {
@@ -31,7 +31,7 @@
           "Games"
         ],
         "issueTracker": "https://github.com/bazzzzyy/imposter/issues",
-        "lastUpdated": 1798380445000,
+        "lastUpdated": 1798382684000,
         "license": "MIT",
         "sourceCode": "https://github.com/bazzzzyy/imposter",
         "webSite": "https://bazzzzyy.github.io/imposter/",
@@ -96,6 +96,32 @@
         "preferredSigner": "ada68cf1b5794202e989889b01ae9e3fba390f63c4c90323c6eb78cc939a8c3a"
       },
       "versions": {
+        "97891eadffa4bc4d7031d4ac5cfb266e5563b3684376af514209102017e8eb21": {
+          "added": 1798382684000,
+          "file": {
+            "name": "/com.shahbaz.imposter_83.apk",
+            "sha256": "97891eadffa4bc4d7031d4ac5cfb266e5563b3684376af514209102017e8eb21",
+            "size": 495541
+          },
+          "manifest": {
+            "versionName": "4.76",
+            "versionCode": 83,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 34
+            },
+            "signer": {
+              "sha256": [
+                "ada68cf1b5794202e989889b01ae9e3fba390f63c4c90323c6eb78cc939a8c3a"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.VIBRATE"
+              }
+            ]
+          }
+        },
         "56bef188c97a6235efb20502b4b6db2185994509984cc0bac62435dfc6034981": {
           "added": 1798380445000,
           "file": {

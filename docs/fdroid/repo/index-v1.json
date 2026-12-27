@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798380445000,
+    "timestamp": 1798382684000,
     "version": 20002,
     "name": "Imposter (bazzzzyy)",
     "icon": "icon.png",
@@ -18,8 +18,8 @@
       "categories": [
         "Games"
       ],
-      "suggestedVersionName": "4.74",
-      "suggestedVersionCode": "81",
+      "suggestedVersionName": "4.76",
+      "suggestedVersionCode": "83",
       "description": "One phone. One secret word. One imposter among you.\n\nImposter is a pass-and-play party game for 3-24 players. Everyone gets the secret word except the imposter \u2014 scratch your role card open, ask each other questions, and vote out who you think is faking it.\n\nFeatures:\n\u2022 Pass-and-play on a single phone \u2014 no accounts, no codes, no Wi-Fi\n\u2022 Scratch-to-reveal role cards with no colour leaks\n\u2022 Mr. White mode: one player gets no word at all, pure bluff\n\u2022 1,100 words across 11 topic packs (100 per pack), plus Mixed\n\u2022 Optional vague hints, round timer, drawing mode, Group or pass-and-play voting with tie re-votes, 3-2-1 countdown, alternating rotation\n\u2022 Custom accent colour and matching launcher icon\n\u2022 Light and dark themes\n\nWhy I made this\n\nI play this game a lot with my friends, but the other Imposter apps just aren't as good \u2014 and they lock half the features behind a paywall. So I made my own: the version I actually wanted to play. It's free, fully offline, no ads, no paywalls. Everything's unlocked for everyone.\n\n\u2014 Shahbaz\n\nFully offline: no internet permission, no tracking, no analytics. The only permission is VIBRATE, for haptics.",
       "donate": "https://ko-fi.com/bazzzzyy",
       "issueTracker": "https://github.com/bazzzzyy/imposter/issues",
@@ -30,9 +30,9 @@
       "summary": "Pass-and-play Imposter party game, fully offline with no ads or paywalls",
       "webSite": "https://bazzzzyy.github.io/imposter/",
       "added": 1798366492000,
-      "icon": "com.shahbaz.imposter.81.png",
+      "icon": "com.shahbaz.imposter.83.png",
       "packageName": "com.shahbaz.imposter",
-      "lastUpdated": 1798380445000,
+      "lastUpdated": 1798382684000,
       "localized": {
         "en-US": {
           "icon": "icon_N72cn-D6VvV9KaE7OAJr6_1Ii-3XlTLJeWkbZyxwOhI=.png",
@@ -50,6 +50,26 @@
   ],
   "packages": {
     "com.shahbaz.imposter": [
+      {
+        "added": 1798382684000,
+        "apkName": "com.shahbaz.imposter_83.apk",
+        "hash": "97891eadffa4bc4d7031d4ac5cfb266e5563b3684376af514209102017e8eb21",
+        "hashType": "sha256",
+        "minSdkVersion": 24,
+        "packageName": "com.shahbaz.imposter",
+        "sig": "88e29d3aabd0ac06154f82acd9b8788d",
+        "signer": "ada68cf1b5794202e989889b01ae9e3fba390f63c4c90323c6eb78cc939a8c3a",
+        "size": 495541,
+        "targetSdkVersion": 34,
+        "uses-permission": [
+          [
+            "android.permission.VIBRATE",
+            null
+          ]
+        ],
+        "versionCode": 83,
+        "versionName": "4.76"
+      },
       {
         "added": 1798380445000,
         "apkName": "com.shahbaz.imposter_81.apk",
