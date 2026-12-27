@@ -8,7 +8,7 @@
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#050507; --card:#131318; --card2:#1e1e26; --line:rgba(255,255,255,.08);
@@ -19,7 +19,8 @@
   html{scroll-behavior:smooth}
   body{
     background:var(--bg);color:var(--text);overflow-x:hidden;
-    font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-family:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-stretch:112%;font-variation-settings:"wdth" 112;
     -webkit-font-smoothing:antialiased;line-height:1.55;
   }
   /* ambient glow */
@@ -116,6 +117,7 @@
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.9,.3,1)}
   .reveal.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+  h1,h2,h3,.brand,.btn,nav a{font-stretch:122%;font-variation-settings:"wdth" 122}
 </style>
 </head>
 <body>
@@ -153,9 +155,9 @@
     </div>
 
     <div class="hero-phones reveal">
-      <div class="phone side"><img src="screenshots/roles-v454.jpg" alt="Roles setup screen"></div>
-      <div class="phone mid"><img src="screenshots/setup-v454.jpg" alt="Imposter setup screen"></div>
-      <div class="phone side r"><img src="screenshots/reveal-v454.jpg" alt="Scratch-to-reveal role card"></div>
+      <div class="phone side"><img src="screenshots/roles-v458.jpg" alt="Imposters setup screen"></div>
+      <div class="phone mid"><img src="screenshots/setup-v458.jpg" alt="Imposter setup screen"></div>
+      <div class="phone side r"><img src="screenshots/reveal-v458.jpg" alt="Scratch-to-reveal role card"></div>
     </div>
   </header>
 
@@ -166,12 +168,12 @@
       <p>One stacked setup page, scratch-to-reveal role cards, and settings that make it yours.</p>
     </div>
     <div class="shots">
-      <figure class="reveal"><div class="frame"><img src="screenshots/setup-v454.jpg" alt="Setup screen, sections collapsed" loading="lazy"></div><figcaption>Set up in seconds</figcaption></figure>
-      <figure class="reveal"><div class="frame"><img src="screenshots/players-v454.jpg" alt="Players expanded with names" loading="lazy"></div><figcaption>Add your players</figcaption></figure>
-      <figure class="reveal"><div class="frame"><img src="screenshots/roles-v454.jpg" alt="Roles expanded with hints toggle" loading="lazy"></div><figcaption>Pick your roles</figcaption></figure>
-      <figure class="reveal"><div class="frame"><img src="screenshots/topic-v454.jpg" alt="Topic picker grid" loading="lazy"></div><figcaption>330 words, 11 topics</figcaption></figure>
-      <figure class="reveal"><div class="frame"><img src="screenshots/reveal-v454.jpg" alt="Scratch-to-reveal role card" loading="lazy"></div><figcaption>Scratch to reveal</figcaption></figure>
-      <figure class="reveal"><div class="frame"><img src="screenshots/settings-v454.jpg" alt="Accent colour and app icon settings" loading="lazy"></div><figcaption>Make it yours</figcaption></figure>
+      <figure class="reveal"><div class="frame"><img src="screenshots/setup-v458.jpg" alt="Setup screen, sections collapsed" loading="lazy"></div><figcaption>Set up in seconds</figcaption></figure>
+      <figure class="reveal"><div class="frame"><img src="screenshots/players-v458.jpg" alt="Players expanded with names" loading="lazy"></div><figcaption>Add your players</figcaption></figure>
+      <figure class="reveal"><div class="frame"><img src="screenshots/roles-v458.jpg" alt="Imposters expanded with hints toggle" loading="lazy"></div><figcaption>Set the imposters</figcaption></figure>
+      <figure class="reveal"><div class="frame"><img src="screenshots/topic-v458.jpg" alt="Topic picker grid" loading="lazy"></div><figcaption>330 words, 11 topics</figcaption></figure>
+      <figure class="reveal"><div class="frame"><img src="screenshots/reveal-v458.jpg" alt="Scratch-to-reveal role card" loading="lazy"></div><figcaption>Scratch to reveal</figcaption></figure>
+      <figure class="reveal"><div class="frame"><img src="screenshots/settings-v458.jpg" alt="Accent colour and app icon settings" loading="lazy"></div><figcaption>Make it yours</figcaption></figure>
     </div>
   </section>
 
@@ -187,6 +189,15 @@
       <div class="feature reveal"><div class="glyph">🗂️</div><h3>Topic packs</h3><p>330 words across 11 topics — food, animals, places, tech, movies and more, plus a Mixed mode.</p></div>
       <div class="feature reveal"><div class="glyph">⏱️</div><h3>Timer &amp; drawing mode</h3><p>Optional round timer to keep questions snappy, or draw your clue instead of saying it.</p></div>
       <div class="feature reveal"><div class="glyph">🎨</div><h3>Your colour, your icon</h3><p>One accent colour everywhere, a custom colour wheel, matching launcher icon, light and dark themes.</p></div>
+    </div>
+  </section>
+
+
+  <section id="why">
+    <div class="privacy reveal">
+      <h2>Why I made this</h2>
+      <p>I play this game a lot with my friends, but the other Imposter apps just aren't as good — and they lock half the features behind a paywall. So I made my own: the version I actually wanted to play. It's free, fully offline, no ads, no paywalls. Everything's unlocked for everyone.</p>
+      <p style="margin-top:14px"><strong>— Shahbaz</strong></p>
     </div>
   </section>
 

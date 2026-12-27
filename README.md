@@ -18,15 +18,21 @@ out before they guess the word.
 
 </div>
 
+## Why I made this
+
+I play this game a lot with my friends, but the other Imposter apps just aren't as good — and they lock half the features behind a paywall. So I made my own: the version I actually wanted to play. It's free, fully offline, no ads, no paywalls. Everything's unlocked for everyone.
+
+— Shahbaz
+
 ## Screenshots
 
-| Setup | Players | Roles |
+| Setup | Players | Imposters |
 |---|---|---|
-| <img src="docs/screenshots/setup-v454.jpg" width="200" alt="Setup screen, sections collapsed"> | <img src="docs/screenshots/players-v454.jpg" width="200" alt="Players expanded with names"> | <img src="docs/screenshots/roles-v454.jpg" width="200" alt="Roles expanded"> |
+| <img src="docs/screenshots/setup-v458.jpg" width="200" alt="Setup screen, sections collapsed"> | <img src="docs/screenshots/players-v458.jpg" width="200" alt="Players expanded with names"> | <img src="docs/screenshots/roles-v458.jpg" width="200" alt="Imposters expanded"> |
 
 | Topic | Scratch to reveal | Make it yours |
 |---|---|---|
-| <img src="docs/screenshots/topic-v454.jpg" width="200" alt="Topic picker grid"> | <img src="docs/screenshots/reveal-v454.jpg" width="200" alt="Scratch-to-reveal role card"> | <img src="docs/screenshots/settings-v454.jpg" width="200" alt="Accent colour and app icon settings"> |
+| <img src="docs/screenshots/topic-v458.jpg" width="200" alt="Topic picker grid"> | <img src="docs/screenshots/reveal-v458.jpg" width="200" alt="Scratch-to-reveal role card"> | <img src="docs/screenshots/settings-v458.jpg" width="200" alt="Accent colour and app icon settings"> |
 
 ## Features
 
