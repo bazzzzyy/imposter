@@ -1082,6 +1082,8 @@ input::placeholder,textarea::placeholder{font-family:var(--font);font-stretch:in
 #elimBallots{width:100%;max-height:38dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 8px}
 #elimBallots.off{display:none}
 #voteGrid .ballotlist{max-width:none}
+/* v4.77 tap-your-name pass-&-play voting (same pick rows as reveal) */
+#voteGrid .pickrow.seen{opacity:.42;pointer-events:none}
 </style></head><body>
 <div id="splash" aria-hidden="true"><div class="stile"><svg width="52" height="52" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.6" r="2.15" fill="currentColor"/><rect x="9.9" y="9.7" width="4.2" height="9.3" rx="1.2" fill="currentColor"/></svg></div><div class="stitle">Imposter</div><div class="sbar"><i></i></div></div>
 
@@ -1728,6 +1730,7 @@ window.__handleBack=function(){
  if(w&&w.classList.contains("open")){closeSheet();return true;}
  if(leaveOpen){closeLeaveDialog(true);return true;}
  if(canRevealBack()){revealBackToPick();return true;}
+ if(typeof canVoteBack==="function"&&canVoteBack()){voteBackToPick();return true;}
  if(inGameScreen()){openLeaveDialog();return true;}
  return false;
 };
@@ -2117,7 +2120,7 @@ $("btn-pause").addEventListener("click",function(){
  paused=!paused;$("btn-pause").textContent=paused?"Resume":"Pause";$("timerCard").classList.toggle("paused",paused);sfx("tap");
 });
 $("btn-to-vote").addEventListener("click",function(){clearInterval(timerInt);timerInt=null;sfx("tap");renderVote();show("scr-vote")});
-$("btn-back-discuss").addEventListener("click",function(){G.voteState=null;startDiscussion()});
+$("btn-back-discuss").addEventListener("click",function(){if(canVoteBack()){voteBackToPick();return}G.voteState=null;startDiscussion()});
 /* ---------- voting / elimination ---------- */
 function startCountdown(i){
  var cd=$("countdown"),num=$("cdNum");$("cdName").textContent=G.names[i];
@@ -2138,16 +2141,56 @@ function ballotRowsHTML(ballots,hot){
       +avatarHTML(b.target,G.names[b.target])+'<span class="btgt">'+esc(G.names[b.target])+'</span></div>'}).join("")
   +'</div>';
 }
+/* v4.77: pass-&-play voting uses the same tap-your-name list as reveal.
+   voteState.current = voter index whose ballot is open, or -1 for the list.
+   voteState.voted[voter] = true once that voter has locked a vote. */
+function newVoteState(round){return{voters:aliveIdx(),current:-1,voted:{},tally:{},ballots:[],round:round||1}}
+function votedCount(vs){return vs.ballots.length}
+function canVoteBack(){
+ return !!(G&&S.voteMode==="pass"&&G.voteState&&G.voteState.current>=0
+   &&!G.voteState.voted[G.voteState.current]
+   &&$("scr-vote").classList.contains("on"));
+}
+function voteBackToPick(){
+ if(!canVoteBack())return false;
+ sfx("tap");buzz(8);
+ /* misclick: back to the voter list, nothing locked, selection discarded */
+ G.voteState.current=-1;G.selected=-1;
+ renderVote();
+ return true;
+}
 function renderVote(){
  G.selected=-1;$("btn-eliminate").disabled=true;
  var pass=S.voteMode==="pass";
  G._voteModeRendered=S.voteMode;
  if(!pass)G.voteState=null;
- if(pass&&!G.voteState)G.voteState={voters:aliveIdx(),idx:0,tally:{},ballots:[],round:1};
- var voter=pass?G.voteState.voters[G.voteState.idx]:-1;
+ if(pass&&!G.voteState)G.voteState=newVoteState(1);
+ var vc=$("voterCard");
+ if(pass&&G.voteState.current<0){
+   /* voter pick list, any order — locked voters dimmed + ticked */
+   var vs=G.voteState,done=votedCount(vs);
+   $("voteTitle").textContent="Tap your name";
+   vc.className="votercard off";vc.innerHTML="";
+   $("voteSub").textContent=done+" of "+vs.voters.length+" voted"+(vs.round>1?" \u00b7 tie-break round "+vs.round:"");
+   $("btn-eliminate").textContent=done===0?"Tap your name":(vs.voters.length-done)+" left to vote";
+   $("voteGrid").innerHTML=vs.voters.map(function(i){
+     var has=!!vs.voted[i];
+     return '<button class="pickrow'+(has?" seen":"")+'" data-voter="'+i+'"'+(has?" disabled":"")+'>'
+       +avatarHTML(i,G.names[i])+'<span class="nm">'+esc(G.names[i])+'</span>'
+       +'<span class="check">'+icon("check",15)+'</span></button>'}).join("");
+   document.querySelectorAll("[data-voter]").forEach(function(b){
+     b.addEventListener("click",function(){
+       var j=+b.getAttribute("data-voter");
+       if(G.voteState.voted[j])return;
+       sfx("tap");buzz(10);
+       G.voteState.current=j;renderVote();
+     });});
+   return;
+ }
+ var voter=pass?G.voteState.current:-1;
  $("voteTitle").textContent="Who is the Imposter?";
- var vc=$("voterCard");if(pass){vc.className="votercard";vc.innerHTML=avatarHTML(voter,G.names[voter],72)+'<div><div class="vlabel">Your vote</div><div class="vname">'+esc(G.names[voter])+'</div></div>'}else{vc.className="votercard off";vc.innerHTML=""}
- $("voteSub").textContent=pass?("Pass the phone \u00b7 vote "+(G.voteState.idx+1)+" of "+G.voteState.voters.length+(G.voteState.round>1?" \u00b7 tie-break round "+G.voteState.round:"")):"";
+ if(pass){vc.className="votercard";vc.innerHTML=avatarHTML(voter,G.names[voter],72)+'<div><div class="vlabel">Your vote</div><div class="vname">'+esc(G.names[voter])+'</div></div>'}else{vc.className="votercard off";vc.innerHTML=""}
+ $("voteSub").textContent=pass?(votedCount(G.voteState)+" of "+G.voteState.voters.length+" voted"+(G.voteState.round>1?" \u00b7 tie-break round "+G.voteState.round:"")):"";
  $("btn-eliminate").textContent=pass?"Lock vote":"Vote out";
  $("voteGrid").innerHTML=aliveIdx().filter(function(i){return i!==voter}).map(function(i){
    return '<button class="vote glass-soft" data-vote="'+i+'">'+avatarHTML(i,G.names[i])+'<span class="nm">'+esc(G.names[i])+'</span><span class="check">'+icon("check",14)+'</span></button>'}).join("");
@@ -2164,16 +2207,18 @@ $("btn-eliminate").addEventListener("click",function(){
  if(S.voteMode!=="pass"){G.lastBallots=null;startCountdown(i);return}
  if(!G.voteState){renderVote();return}
  var vs=G.voteState;
- vs.ballots=vs.ballots||[];
- vs.ballots.push({voter:vs.voters[vs.idx],target:i});
- vs.tally[i]=(vs.tally[i]||0)+1;vs.idx++;
- if(vs.idx<vs.voters.length){sfx("good");buzz(20);renderVote();return}
+ if(vs.current<0||vs.voted[vs.current]){renderVote();return}
+ vs.ballots=vs.ballots||[];vs.voted=vs.voted||{};
+ vs.ballots.push({voter:vs.current,target:i});
+ vs.voted[vs.current]=true;
+ vs.tally[i]=(vs.tally[i]||0)+1;vs.current=-1;
+ if(vs.ballots.length<vs.voters.length){sfx("good");buzz(20);renderVote();return}
  var best=-1,bestN=0,tie=false,tied=[];
  Object.keys(vs.tally).forEach(function(k){var n=vs.tally[k];if(n>bestN){bestN=n;best=+k;tie=false;tied=[+k]}else if(n===bestN){tie=true;tied.push(+k)}});
  G.lastBallots=vs.ballots.slice();
  G.voteState=null;
  if(tie){sfx("bad");buzz([80,50,80]);
-   G.voteState={voters:aliveIdx(),idx:0,tally:{},ballots:[],round:vs.round+1};
+   G.voteState=newVoteState(vs.round+1);
    G._voteModeRendered=S.voteMode;
    $("voteTitle").textContent="It's a tie";$("voterCard").className="votercard off";$("voterCard").innerHTML="";
    $("voteSub").textContent="Vote again";

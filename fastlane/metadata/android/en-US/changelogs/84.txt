@@ -1,0 +1,1 @@
+Pass-and-play voting now uses tap-your-name too: vote in any order, no passing in sequence.

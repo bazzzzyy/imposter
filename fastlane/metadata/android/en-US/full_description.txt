@@ -8,7 +8,7 @@ Features:
 • Mr. White mode: one player gets no word at all, pure bluff
 • 1,100 words across 11 topic packs (100 per pack), plus Mixed
 • Optional one-word hints, round timer and drawing mode
-• Group or pass-and-play voting, ties re-vote, who-voted-who reveal, 3-2-1 countdown
+• Group or tap-your-name pass-and-play voting in any order, ties re-vote, who-voted-who reveal, 3-2-1 countdown
 • Rotation alternates clockwise / anticlockwise each game
 • Custom accent colour and matching launcher icon
 • Light and dark themes
