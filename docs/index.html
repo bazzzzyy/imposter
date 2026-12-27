@@ -58,6 +58,16 @@
   .btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(255,55,95,.45)}
   .btn-secondary{background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--text)}
   .btn-secondary:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+  .btn-kofi{background:linear-gradient(92deg,#ff5e5b,#ff8a5b);color:#fff;
+    box-shadow:0 14px 36px rgba(255,94,91,.32)}
+  .btn-kofi:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(255,94,91,.42)}
+  .btn-liberapay{background:linear-gradient(92deg,#f6c915,#ffd84d);color:#1a1a1a;
+    box-shadow:0 14px 36px rgba(246,201,21,.26)}
+  .btn-liberapay:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(246,201,21,.36)}
+  .cta-donate{margin-top:14px}
+  .cta-donate .btn{padding:13px 28px;font-size:15.5px}
+  footer .cta{margin:22px 0 6px}
+  footer .cta .btn{padding:12px 26px;font-size:15px}
   .note{color:var(--muted);font-size:14px;margin-top:16px;font-weight:500}
   .badges{margin-top:26px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
   .badge{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted);
@@ -145,6 +155,10 @@
       <a class="btn btn-primary" href="https://github.com/bazzzzyy/imposter/releases/latest">⬇ Download APK</a>
       <a class="btn btn-secondary" href="https://github.com/bazzzzyy/imposter">View on GitHub</a>
     </div>
+    <div class="cta cta-donate">
+      <a class="btn btn-kofi" href="https://ko-fi.com/bazzzzyy">♥ Support on Ko-fi</a>
+      <a class="btn btn-liberapay" href="https://liberapay.com/bazzzzyy/">♥ Support on Liberapay</a>
+    </div>
     <p class="note">Free forever · Android 7.0+ · sideload the APK or build from source</p>
     <div class="badges">
       <span class="badge">3–24 players</span>
@@ -216,7 +230,12 @@
   </section>
 
   <footer>
-    <p>Open source under the <a href="https://github.com/bazzzzyy/imposter/blob/main/LICENSE">MIT License</a>
+    <p>Enjoying the game? Imposter stays free, with no ads and no paywalls — tips are always appreciated.</p>
+    <div class="cta">
+      <a class="btn btn-kofi" href="https://ko-fi.com/bazzzzyy">♥ Ko-fi</a>
+      <a class="btn btn-liberapay" href="https://liberapay.com/bazzzzyy/">♥ Liberapay</a>
+    </div>
+    <p style="margin-top:22px">Open source under the <a href="https://github.com/bazzzzyy/imposter/blob/main/LICENSE">MIT License</a>
     · <a href="https://github.com/bazzzzyy/imposter">github.com/bazzzzyy/imposter</a></p>
     <p style="margin-top:12px">Made with <span class="heart">♥</span> by Shahbaz</p>
   </footer>

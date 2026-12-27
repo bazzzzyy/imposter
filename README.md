@@ -116,6 +116,18 @@ Package: `com.shahbaz.imposter` · minSdk 24 · targetSdk 34
 - **One permission only:** `VIBRATE`, for haptics.
 - Player names and settings never leave your phone.
 
+## Support
+
+Imposter is free, with no ads and no paywalls — and it stays that way.
+If you enjoy playing it with your friends and want to say thanks, you can
+leave a tip:
+
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20on%20Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/bazzzzyy)
+[![Support on Liberapay](https://img.shields.io/badge/Liberapay-Support%20on%20Liberapay-F6C915?logo=liberapay&logoColor=black)](https://liberapay.com/bazzzzyy/)
+
+- **Ko-fi** (one-time tip): https://ko-fi.com/bazzzzyy
+- **Liberapay** (recurring): https://liberapay.com/bazzzzyy/
+
 ## License
 
 [MIT](LICENSE) © 2026 Shahbaz Shaikh
