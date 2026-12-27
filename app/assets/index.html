@@ -646,7 +646,7 @@ box-shadow:0 3px 10px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08)}
 .accentmeta{overflow:visible;padding-right:2px}
 .accentmeta input[type=range]{overflow:visible;padding:0 1px;box-sizing:border-box}
 /* Switches: Dribbble liquid-glass toggle look, faked with gradients/shadows only.
-   Longer 72x34 track, elongated oval glass thumb 42x28, vivid green ON. */
+   Longer 72x34 track, elongated oval glass thumb 42x28, accent-colour ON, no glow. */
 .switch{width:72px;height:34px;border-radius:999px;overflow:visible;
 background:linear-gradient(180deg,rgba(120,120,128,.30),rgba(120,120,128,.22));
 box-shadow:inset 0 1px 3px rgba(0,0,0,.18),inset 0 -1px 0 rgba(255,255,255,.12);
@@ -658,14 +658,12 @@ background:linear-gradient(180deg,#ffffff 0%,rgba(255,255,255,.94) 42%,rgba(238,
 box-shadow:inset 0 1.5px 1px rgba(255,255,255,1),inset 0 -7px 12px rgba(0,0,0,.07),
 inset 0 0 0 1px rgba(255,255,255,.65),0 4px 12px rgba(0,0,0,.22),0 1px 3px rgba(0,0,0,.14);
 transition:left .45s cubic-bezier(.32,1.45,.36,1),width .3s cubic-bezier(.32,1.45,.36,1),box-shadow .35s ease}
-.switch.on{background:linear-gradient(155deg,#4be04b 0%,#22c55e 45%,#16a34a 100%);
-box-shadow:inset 0 1px 3px rgba(0,90,25,.28),inset 0 -1px 0 rgba(255,255,255,.28),0 3px 12px rgba(38,196,80,.35)}
-:root[data-theme="dark"] .switch.on{background:linear-gradient(155deg,#4be04b 0%,#22c55e 45%,#16a34a 100%);box-shadow:inset 0 1px 3px rgba(0,90,25,.35),0 3px 16px rgba(34,197,94,.55)}
+.switch.on{background:var(--accent);background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 72%,#fff) 0%,var(--accent) 45%,color-mix(in srgb,var(--accent) 78%,#000) 100%);
+box-shadow:inset 0 1px 3px rgba(0,0,0,.28),inset 0 -1px 0 rgba(255,255,255,.28)}
 .switch.on::after{left:27px;
-background:linear-gradient(180deg,#ffffff 0%,rgba(255,255,255,.95) 40%,rgba(232,250,236,.94) 100%);
-box-shadow:inset 0 1.5px 1px rgba(255,255,255,1),inset 0 -7px 12px rgba(52,199,89,.20),
-inset 0 0 0 1px rgba(190,255,205,.85),0 0 0 1px rgba(52,199,89,.35),
-0 4px 14px rgba(30,180,75,.40),0 1px 3px rgba(0,0,0,.16)}
+background:linear-gradient(180deg,#ffffff 0%,rgba(255,255,255,.95) 40%,rgba(240,242,245,.94) 100%);
+box-shadow:inset 0 1.5px 1px rgba(255,255,255,1),inset 0 -7px 12px rgba(0,0,0,.07),
+inset 0 0 0 1px rgba(255,255,255,.65),0 1px 3px rgba(0,0,0,.14)}
 .switch:active::after{width:49px}
 .switch.on:active::after{left:20px}
 
