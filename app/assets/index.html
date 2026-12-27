@@ -959,8 +959,8 @@ box-shadow:inset 0 0 0 1.5px rgba(120,120,128,.18),0 18px 40px rgba(0,0,0,.28)!i
  <div class="seg modebar" id="modeSeg" role="tablist" aria-label="Game mode"><span class="thumb"></span><button data-mode="normal" role="tab" aria-selected="true">Normal</button><button data-mode="mrwhite" role="tab" aria-selected="false">Mr. White</button></div>
  <div class="glass-soft summary setupsummary" id="playersSummary"></div>
  <div class="setupscroll" id="setupScroll">
-  <div class="acc open" id="acc-players">
-   <div class="acchead" data-acc="players" role="button" aria-expanded="true" aria-label="Players, expand for names">
+  <div class="acc" id="acc-players">
+   <div class="acchead" data-acc="players" role="button" aria-expanded="false" aria-label="Players, expand for names">
     <h2>Players</h2>
     <div class="stepper"><button data-step="players:-1" aria-label="Fewer players"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><div class="val" id="v-players">6</div><button data-step="players:1" aria-label="More players"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
     <span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 9.5L12 16l6.5-6.5"/></svg></span>
@@ -1421,8 +1421,8 @@ function renderSetup(){
  if(ss)ss.innerHTML=S.players+" players · "+roleText+"<br>"+(S.pack===-1?"Mixed topics":esc(PACKS[S.pack].name))+" · "+(S.timerOn?S.timer+" minute timer":"No timer")+(S.hints?" · hints on":"")+(S.drawing?" · drawing mode":"");
  save();
 }
-/* v4.47 accordion setup: one section open at a time, Players by default */
-var _openAcc="players";
+/* accordion setup: one section open at a time, all collapsed on launch/home */
+var _openAcc=null;
 function openAcc(name,force){
  var target=(name===_openAcc&&!force)?null:name;
  _openAcc=target;
@@ -1451,7 +1451,7 @@ function renderStep(){
  if(_mb){_mb.classList.remove("mode-hidden");_mb.setAttribute("aria-hidden","false");
   _mb.querySelectorAll("button").forEach(function(b){b.tabIndex=0;});
   segThumb("modeSeg");}
- openAcc("players",true);
+ openAcc(null,true);
 }
 function stepChange(key,delta,el){
  if(key==="players"){
