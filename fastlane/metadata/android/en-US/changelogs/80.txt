@@ -1,0 +1,1 @@
+Timer outline depletes in the correct direction.

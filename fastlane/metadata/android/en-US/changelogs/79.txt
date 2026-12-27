@@ -1,0 +1,1 @@
+Starter and timer are separate tabs; timer outline shows time left.
