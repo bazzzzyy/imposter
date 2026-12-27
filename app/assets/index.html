@@ -918,11 +918,8 @@ button,.pack,.stepbtn,.seg button,.switch,.iconchoice,.voterow{touch-action:mani
 .acc.open .accinner{padding-bottom:14px}
 .accinner .group{background:var(--card2)}
 .accsummary{margin:12px 0 0;text-align:center}
-.acc.open .pack{animation:childInR .45s cubic-bezier(.32,.72,0,1) backwards}
-.acc.open .pack:nth-child(2){animation-delay:.03s}.acc.open .pack:nth-child(3){animation-delay:.06s}
-.acc.open .pack:nth-child(4){animation-delay:.09s}.acc.open .pack:nth-child(5){animation-delay:.12s}
-.acc.open .pack:nth-child(6){animation-delay:.15s}.acc.open .pack:nth-child(n+7){animation-delay:.18s}
-@media (prefers-reduced-motion:reduce){.acc,.acc.open .pack{animation:none!important}.accbody,.accinner,.acchead .chev{transition:none}}
+/* Topic tiles: no entrance animation — section expands like the other tabs (height spring only) */
+@media (prefers-reduced-motion:reduce){.acc{animation:none!important}.accbody,.accinner,.acchead .chev{transition:none}}
 
 /* ===== v4.48 no role-colour leak around scratch card ===== */
 /* Neutral frame/shadow for every role, before AND after reveal: the old
