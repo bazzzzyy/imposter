@@ -989,6 +989,7 @@ input::placeholder,textarea::placeholder{font-family:var(--font);font-stretch:in
 
 .iconpick{display:flex;flex-direction:column;align-items:center;gap:18px;background:var(--card2);border-radius:24px;padding:24px 18px 20px}
 .iconpick .bigicon{width:92px;height:92px;border-radius:24px;background:var(--logo-bg,#000);display:flex;align-items:center;justify-content:center;color:var(--logo-i,#ff3b30);transition:color .25s,background .25s;box-shadow:inset 0 0 0 1px rgba(128,128,128,.35)}
+.brand .mark{background:var(--card2)!important;color:var(--accent)!important}
 .iconpick .sublabel{font-size:13px;font-weight:600;color:var(--label2);margin-top:2px}
 .icondots .swatch.light{color:#000;box-shadow:inset 0 0 0 1px rgba(128,128,128,.45)}
 .icondots{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
@@ -1151,8 +1152,8 @@ input::placeholder,textarea::placeholder{font-family:var(--font);font-stretch:in
    <div class="accentdots" id="accentSwatches"></div>
    <div class="wheelpanel" id="wheelPanel"><div><div id="accentWheel" role="slider" aria-label="Custom accent colour wheel"><div id="wheelThumb"></div></div></div></div>
    <div class="micro" style="margin:20px 4px 10px">App icon</div>
-   <div class="iconpick"><div class="bigicon"><svg width="52" height="52" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="2.25" fill="currentColor"/><rect x="10.13" y="10.75" width="3.74" height="9" rx=".96" fill="currentColor"/></svg></div><div class="sublabel">Icon colour</div><div class="icondots" id="iconGrid" role="radiogroup" aria-label="App icon colour"></div><div class="sublabel">Background</div><div class="icondots" id="iconBgGrid" role="radiogroup" aria-label="App icon background colour"></div></div>
-   <div class="iconnote" style="margin:8px 4px 0;font-size:12px;line-height:1.45;color:var(--label2)">The home-screen icon updates right away.</div>
+   <div class="iconpick"><div class="bigicon"><svg width="52" height="52" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="2.25" fill="currentColor"/><rect x="10.13" y="10.75" width="3.74" height="9" rx=".96" fill="currentColor"/></svg></div><div class="sublabel">Icon colour</div><div class="icondots" id="iconGrid" role="radiogroup" aria-label="App icon colour"></div><div class="sublabel">Background</div><div class="icondots" id="iconBgGrid" role="radiogroup" aria-label="App icon background colour"></div><button class="iconconfirm" id="iconConfirm" type="button">Confirm icon</button></div>
+   <div class="iconnote" style="margin:8px 4px 0;font-size:12px;line-height:1.45;color:var(--label2)">Tap Confirm to update the home-screen icon.</div>
    <div class="micro" style="margin:20px 4px 10px">Theme</div>
    <div class="seg" id="themeSeg"><span class="thumb"></span><button data-theme-opt="system"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.9v2.6M12 18.5v2.6M2.9 12h2.6M18.5 12h2.6M5.6 5.6l1.85 1.85M16.55 16.55L18.4 18.4M18.4 5.6l-1.85 1.85M7.45 16.55L5.6 18.4"/></svg>System</button><button data-theme-opt="light"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></svg>Light</button><button data-theme-opt="dark"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 1 1 9.4 3.6a7.2 7.2 0 0 0 11 11z"/></svg>Dark</button></div>
    <div class="micro" style="margin:18px 4px 8px">Game</div>
@@ -1555,11 +1556,11 @@ document.querySelectorAll("[data-mode]").forEach(function(b){
 });
 /* ---------- settings sheet ---------- */
 var sheetTimer=null;
-function openSheet(){try{updatePreview();}catch(e){}var w=$("sheetWrap"),sh=$("settingsSheet");
+function openSheet(){try{if(window.__resetStagedIcon)window.__resetStagedIcon();updatePreview();}catch(e){}var w=$("sheetWrap"),sh=$("settingsSheet");
  clearTimeout(sheetTimer);w.classList.remove("closing");sh.classList.remove("dragging");sh.style.transform="";
  w.setAttribute("aria-hidden","false");segThumb("themeSeg");
  requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.add("open");});});}
-function closeSheet(){try{updatePreview();}catch(e){}var w=$("sheetWrap"),sh=$("settingsSheet");
+function closeSheet(){try{if(window.__resetStagedIcon)window.__resetStagedIcon();updatePreview();}catch(e){}var w=$("sheetWrap"),sh=$("settingsSheet");
  if(!w.classList.contains("open")&&!w.classList.contains("closing"))return;
  clearTimeout(sheetTimer);
  w.classList.add("closing");w.classList.remove("open");w.setAttribute("aria-hidden","true");
@@ -2109,22 +2110,29 @@ function nearestAccentAlias(){var a=hexHsl(accentHexNow()),best=ACCENT_ALIASES[0
   var d=dh*dh+Math.pow((a[1]-b[1])*0.35,2)+Math.pow((a[2]-b[2])*0.35,2);if(d<bd){bd=d;best=p;}});
  return best[1];}
 var ICON_BGS=[["black","#000000"],["white","#ffffff"],["graphite","#48484a"],["navy","#14213d"],["cream","#f5e6c8"]];
-function iconBgHex(){var h="#000000";ICON_BGS.forEach(function(p){if(p[0]===S.iconBg)h=p[1];});return h}
-function applyAppIconLogo(){var st=document.documentElement.style;st.setProperty("--logo-bg",iconBgHex(),"important");st.setProperty("--logo-i",iconHex(),"important");}
+var stagedIconColor=null,stagedIconBg=null;
+function iconBgHex(bg){var h="#000000";ICON_BGS.forEach(function(p){if(p[0]===(bg||S.iconBg))h=p[1];});return h}
+function applyAppIconLogo(){var st=document.documentElement.style;st.setProperty("--logo-bg",iconBgHex(stagedIconBg||S.iconBg),"important");st.setProperty("--logo-i",iconHex(stagedIconColor||S.iconColor),"important");}
 function applyLauncherIcon(iHex,bgHex){try{if(window.Android&&Android.applyLauncherIcon)Android.applyLauncherIcon(iHex,bgHex);}catch(e){}}
-function iconHex(){var m={blue:"#0a84ff",indigo:"#5e5ce6",purple:"#bf5af2",pink:"#ff375f",red:"#ff453a",orange:"#ff9f0a",green:"#30d158",teal:"#40c8e0"};return m[S.iconColor]||"#ff453a"}
+function iconHex(c){var m={blue:"#0a84ff",indigo:"#5e5ce6",purple:"#bf5af2",pink:"#ff375f",red:"#ff453a",orange:"#ff9f0a",green:"#30d158",teal:"#40c8e0"};return m[c||S.iconColor]||"#ff453a"}
+function iconStagedDirty(){return (stagedIconColor&&stagedIconColor!==S.iconColor)||(stagedIconBg&&stagedIconBg!==S.iconBg);}
+function resetStagedIcon(){stagedIconColor=S.iconColor||"red";stagedIconBg=S.iconBg||"black";applyAppIconLogo();renderIconUI();}
+window.__resetStagedIcon=resetStagedIcon;
 function iconAliasFor(color,bg){
  if(bg==="black"){var alias="IconDefault";ACCENT_ALIASES.forEach(function(p){if(p[0]===color)alias=p[1];});return alias;}
  return "Icon"+color.charAt(0).toUpperCase()+color.slice(1)+bg.charAt(0).toUpperCase()+bg.slice(1);}
-function applyIcon(){
+function confirmIcon(){
+ if(stagedIconColor)S.iconColor=stagedIconColor;
+ if(stagedIconBg)S.iconBg=stagedIconBg;
  S.appIcon=(S.iconColor==="red"&&S.iconBg==="black")?"classic":"accent";
  S.launcherIcon=iconAliasFor(S.iconColor,S.iconBg);
  save();applyAppIconLogo();renderIconUI();
  try{if(window.Android&&Android.setAppIcon)Android.setAppIcon(S.launcherIcon);}catch(e){}
  applyLauncherIcon(iconHex(),iconBgHex());
  try{updatePreview();}catch(e){}}
-function applyIconChoice(color){S.iconColor=color;applyIcon();}
-function applyIconBgChoice(bg){S.iconBg=bg;applyIcon();}
+function stageIcon(){applyAppIconLogo();renderIconUI();try{updatePreview();}catch(e){}}
+function applyIconChoice(color){stagedIconColor=color;stageIcon();}
+function applyIconBgChoice(bg){stagedIconBg=bg;stageIcon();}
 function updatePreview(){var pp=$("prevPlayers");if(pp)pp.textContent=S.players;
  var ps=$("prevSwitch");if(ps)ps.classList.toggle("on",!!S.timerOn);}
 function renderIconUI(){var box=$("iconGrid");if(!box)return;
@@ -2146,16 +2154,19 @@ function renderIconUI(){var box=$("iconGrid");if(!box)return;
    });});}
  }
  box.querySelectorAll("[data-iconcolor]").forEach(function(b){
-  var on=b.getAttribute("data-iconcolor")===(S.iconColor||"red");
+  var on=b.getAttribute("data-iconcolor")===(stagedIconColor||S.iconColor||"red");
   b.classList.toggle("sel",on);b.setAttribute("aria-checked",on?"true":"false");});
  var bgbox2=$("iconBgGrid");
  if(bgbox2)bgbox2.querySelectorAll("[data-iconbg]").forEach(function(b){
-  var on=b.getAttribute("data-iconbg")===(S.iconBg||"black");
+  var on=b.getAttribute("data-iconbg")===(stagedIconBg||S.iconBg||"black");
   b.classList.toggle("sel",on);b.setAttribute("aria-checked",on?"true":"false");});
+ var cb=$("iconConfirm");
+ if(cb){if(!cb._wired){cb._wired=true;cb.addEventListener("click",function(){confirmIcon();try{sfx("tap");buzz(10);}catch(e){}});}
+  cb.classList.toggle("show",!!iconStagedDirty());}
 }
 if(!window.__noSelectGuard){window.__noSelectGuard=true;
  document.addEventListener("contextmenu",function(e){var t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"))return;e.preventDefault();});}
-renderIconUI();applyAppIconLogo();
+stagedIconColor=S.iconColor||"red";stagedIconBg=S.iconBg||"black";renderIconUI();applyAppIconLogo();
 /* Self-heal launcher alias on launch: enable applied alias first, then
    disable other stable aliases -- exactly one LAUNCHER entry. */
 try{if(window.Android&&Android.setAppIcon)Android.setAppIcon(S.launcherIcon);}catch(e){}

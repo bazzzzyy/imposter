@@ -1,0 +1,1 @@
+Corner logo follows accent colour. Launcher icon (colour + background) now applies on Confirm; closing settings discards staged icon changes.
