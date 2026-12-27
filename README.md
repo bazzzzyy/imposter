@@ -49,6 +49,23 @@ I play this game a lot with my friends, but the other Imposter apps just aren't 
 
 ## Install
 
+### F-Droid (recommended — auto-updates)
+
+Add my F-Droid repository, then install **Imposter** from it:
+
+1. In F-Droid, go to **Settings → Repositories → +**
+2. Paste this URL (or scan the QR code below with F-Droid):
+
+   ```
+   https://bazzzzyy.github.io/imposter/fdroid/repo?fingerprint=482308D96019F179DC6244026B9100653BBC3698555C90CEDEF9E2C519E94916
+   ```
+
+   <img src="docs/fdroid-qr.png" width="180" alt="QR code to add the Imposter F-Droid repository">
+
+3. Search for **Imposter** and install. Updates arrive through F-Droid.
+
+### Direct APK
+
 Download the APK from the
 [Releases page](https://github.com/bazzzzyy/imposter/releases)
 and sideload it, or build it yourself (below).

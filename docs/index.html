@@ -64,6 +64,10 @@
   .btn-liberapay{background:linear-gradient(92deg,#f6c915,#ffd84d);color:#1a1a1a;
     box-shadow:0 14px 36px rgba(246,201,21,.26)}
   .btn-liberapay:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(246,201,21,.36)}
+  .btn-fdroid{background:linear-gradient(92deg,#1976d2,#42a5f5);color:#fff;box-shadow:0 14px 36px rgba(25,118,210,.32)}
+  .btn-fdroid:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(25,118,210,.42)}
+  .qr{background:#fff;border-radius:20px;padding:14px;width:196px;height:196px}
+  .repo-url{word-break:break-all;font-size:13.5px}
   .cta-donate{margin-top:14px}
   .cta-donate .btn{padding:13px 28px;font-size:15.5px}
   footer .cta{margin:22px 0 6px}
@@ -154,6 +158,7 @@
     <div class="cta">
       <a class="btn btn-primary" href="https://github.com/bazzzzyy/imposter/releases/latest">⬇ Download APK</a>
       <a class="btn btn-secondary" href="https://github.com/bazzzzyy/imposter">View on GitHub</a>
+      <a class="btn btn-fdroid" href="#fdroid">Get it on F-Droid</a>
     </div>
     <div class="cta cta-donate">
       <a class="btn btn-kofi" href="https://ko-fi.com/bazzzzyy">♥ Support on Ko-fi</a>
@@ -225,6 +230,21 @@
       <div class="cta">
         <a class="btn btn-primary" href="https://github.com/bazzzzyy/imposter/releases/latest">⬇ Download APK</a>
         <a class="btn btn-secondary" href="https://github.com/bazzzzyy/imposter">Star on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="fdroid">
+    <div class="privacy reveal">
+      <h2>Get it on F-Droid</h2>
+      <p>Add my own F-Droid repository and Imposter installs — and
+      <strong>auto-updates</strong> — through the F-Droid app. In F-Droid go to
+      <strong>Settings → Repositories → +</strong>, then scan this QR code
+      or paste the repository URL:</p>
+      <div class="cta"><img class="qr" src="fdroid-qr.png" alt="QR code to add the Imposter F-Droid repository"></div>
+      <p class="repo-url" style="margin-top:18px"><a href="https://bazzzzyy.github.io/imposter/fdroid/repo?fingerprint=482308D96019F179DC6244026B9100653BBC3698555C90CEDEF9E2C519E94916">https://bazzzzyy.github.io/imposter/fdroid/repo?fingerprint=482308D96019F179DC6244026B9100653BBC3698555C90CEDEF9E2C519E94916</a></p>
+      <div class="cta">
+        <a class="btn btn-fdroid" href="https://bazzzzyy.github.io/imposter/fdroid/repo?fingerprint=482308D96019F179DC6244026B9100653BBC3698555C90CEDEF9E2C519E94916">Add repository</a>
       </div>
     </div>
   </section>

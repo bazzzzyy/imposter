@@ -8,6 +8,7 @@ keystore.properties
 build/
 out/
 *.apk
+!docs/fdroid/repo/*.apk
 *.aab
 *.apks
 *.dex

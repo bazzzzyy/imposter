@@ -1,0 +1,128 @@
+{
+  "repo": {
+    "name": {
+      "en-US": "Imposter (bazzzzyy)"
+    },
+    "description": {
+      "en-US": "Official F-Droid repository for Imposter, the free offline pass-and-play party game by Shahbaz Shaikh. No ads, no paywalls, no tracking."
+    },
+    "icon": {
+      "en-US": {
+        "name": "/icons/icon.png",
+        "sha256": "e87cacf30fca47c1ad30deb5c55cf38094969c972e228316bc13e6bb3c3ae244",
+        "size": 2105
+      }
+    },
+    "address": "https://bazzzzyy.github.io/imposter/fdroid/repo",
+    "timestamp": 1798366512000,
+    "categories": {
+      "Games": {
+        "name": {
+          "en-US": "Games"
+        }
+      }
+    }
+  },
+  "packages": {
+    "com.shahbaz.imposter": {
+      "metadata": {
+        "added": 1798366492000,
+        "categories": [
+          "Games"
+        ],
+        "issueTracker": "https://github.com/bazzzzyy/imposter/issues",
+        "lastUpdated": 1798366492000,
+        "license": "MIT",
+        "sourceCode": "https://github.com/bazzzzyy/imposter",
+        "webSite": "https://bazzzzyy.github.io/imposter/",
+        "screenshots": {
+          "phone": {
+            "en-US": [
+              {
+                "name": "/com.shahbaz.imposter/en-US/phoneScreenshots/1.jpg",
+                "sha256": "943bb421e0d69c1af50e3d58ed9fe513fc884f32915eaaaac100cc7805959705",
+                "size": 56612
+              },
+              {
+                "name": "/com.shahbaz.imposter/en-US/phoneScreenshots/2.jpg",
+                "sha256": "cf57fa26a8a5f0b1a9a8726cb6db552b1ec8e4ddf7100812e624484cae14f3be",
+                "size": 64183
+              },
+              {
+                "name": "/com.shahbaz.imposter/en-US/phoneScreenshots/3.jpg",
+                "sha256": "46efdfe7f714a9ad65754f9aca13e1970a3f73dd36611bad52578f98e0d14ce8",
+                "size": 66527
+              },
+              {
+                "name": "/com.shahbaz.imposter/en-US/phoneScreenshots/4.jpg",
+                "sha256": "8d0293e7a0b641a379c109d8b2116ffa11a9888caa57f7c6a04c8ed3f5b16859",
+                "size": 87106
+              },
+              {
+                "name": "/com.shahbaz.imposter/en-US/phoneScreenshots/5.jpg",
+                "sha256": "353ac03f0c8864ddfae403c322c12760b3f168e0b5c041b579f480a8f46aadd5",
+                "size": 54703
+              },
+              {
+                "name": "/com.shahbaz.imposter/en-US/phoneScreenshots/6.jpg",
+                "sha256": "41d636143720e14dd0d313a5d91cb9ca8499b5be9cbaa91a2f268ab7cdc91e59",
+                "size": 67748
+              }
+            ]
+          }
+        },
+        "authorEmail": "shahbaz.shaikh9817@gmail.com",
+        "authorName": "Shahbaz Shaikh",
+        "liberapay": "bazzzzyy",
+        "name": {
+          "en-US": "Imposter"
+        },
+        "summary": {
+          "en-US": "Pass-and-play Imposter party game, fully offline with no ads or paywalls"
+        },
+        "description": {
+          "en-US": "One phone. One secret word. One imposter among you.\n\nImposter is a pass-and-play party game for 3-24 players. Everyone gets the secret word except the imposter — scratch your role card open, ask each other questions, and vote out who you think is faking it.\n\nFeatures:\n• Pass-and-play on a single phone — no accounts, no codes, no Wi-Fi\n• Scratch-to-reveal role cards with no colour leaks\n• Mr. White mode: one player gets no word at all, pure bluff\n• 330 words across 11 topic packs, plus Mixed\n• Optional hints, round timer and drawing mode\n• Custom accent colour and matching launcher icon\n• Light and dark themes, scores kept between rounds\n\nWhy I made this\n\nI play this game a lot with my friends, but the other Imposter apps just aren't as good — and they lock half the features behind a paywall. So I made my own: the version I actually wanted to play. It's free, fully offline, no ads, no paywalls. Everything's unlocked for everyone.\n\n— Shahbaz\n\nFully offline: no internet permission, no tracking, no analytics. The only permission is VIBRATE, for haptics."
+        },
+        "donate": [
+          "https://ko-fi.com/bazzzzyy"
+        ],
+        "icon": {
+          "en-US": {
+            "name": "/com.shahbaz.imposter/en-US/icon_N72cn-D6VvV9KaE7OAJr6_1Ii-3XlTLJeWkbZyxwOhI=.png",
+            "sha256": "37bd9c9fe0fa56f57d29a13b38026bebfd488bedd79532c979691b672c703a12",
+            "size": 1658
+          }
+        },
+        "preferredSigner": "ada68cf1b5794202e989889b01ae9e3fba390f63c4c90323c6eb78cc939a8c3a"
+      },
+      "versions": {
+        "134ba021ea628c1d6151131f92a31df4fb6c4e528267f3fd5a8a07ac0620970f": {
+          "added": 1798366492000,
+          "file": {
+            "name": "/com.shahbaz.imposter_70.apk",
+            "sha256": "134ba021ea628c1d6151131f92a31df4fb6c4e528267f3fd5a8a07ac0620970f",
+            "size": 323323
+          },
+          "manifest": {
+            "versionName": "4.63",
+            "versionCode": 70,
+            "usesSdk": {
+              "minSdkVersion": 24,
+              "targetSdkVersion": 34
+            },
+            "signer": {
+              "sha256": [
+                "ada68cf1b5794202e989889b01ae9e3fba390f63c4c90323c6eb78cc939a8c3a"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.VIBRATE"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
