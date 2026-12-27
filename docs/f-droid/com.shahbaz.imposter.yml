@@ -3,20 +3,22 @@ Categories:
 License: MIT
 AuthorName: Shahbaz Shaikh
 SourceCode: https://github.com/bazzzzyy/imposter
+Donate: https://ko-fi.com/bazzzzyy
+LiberapayID: bazzzzyy
 IssueTracker: https://github.com/bazzzzyy/imposter/issues
 
 RepoType: git
 Repo: https://github.com/bazzzzyy/imposter.git
 
 Builds:
-  - versionName: '4.58'
-    versionCode: 65
-    commit: bf5866e2ae5e3f8ffe8610b73c6889645681ce1a
+  - versionName: '4.63'
+    versionCode: 70
+    commit: e877bb61ec824e29983c3e2094228505eb759fd5
     build:
       - UNSIGNED=1 ANDROID_HOME=$$SDK$$ bash build.sh
     output: build/imposter.apk
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: '4.58'
-CurrentVersionCode: 65
+CurrentVersion: '4.63'
+CurrentVersionCode: 70
