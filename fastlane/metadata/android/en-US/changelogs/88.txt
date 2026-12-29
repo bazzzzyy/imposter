@@ -1,0 +1,1 @@
+In-app updates: launch check, What's new popup, Update or Later, and manual check in Settings.

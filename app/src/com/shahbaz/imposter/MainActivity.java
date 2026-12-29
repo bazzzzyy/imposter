@@ -28,6 +28,14 @@ import android.webkit.WebView;
 import android.webkit.ValueCallback;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
+import android.net.Uri;
+import android.os.Environment;
+import android.provider.Settings;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.io.*;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.Arrays;
 import java.util.List;
 
@@ -36,6 +44,8 @@ public class MainActivity extends Activity {
     private int insetTopPx = 0;
     private int insetBottomPx = 0;
     private long lastBackAtMs = 0;
+    private volatile boolean pendingInstall = false;
+    private volatile boolean updateBusy = false;
     private static final long DOUBLE_BACK_WINDOW_MS = 2500;
 
     @Override
@@ -117,6 +127,43 @@ public class MainActivity extends Activity {
         } catch (Exception ignored) {}
     }
 
+    @Override protected void onResume(){
+        super.onResume();
+        if(pendingInstall && canInstallPackages()){ pendingInstall=false; launchInstaller(); }
+    }
+    private boolean canInstallPackages(){
+        return Build.VERSION.SDK_INT<26 || getPackageManager().canRequestPackageInstalls();
+    }
+    private void jsCall(final String expr){
+        if(web==null)return;
+        web.post(new Runnable(){@Override public void run(){ try{web.evaluateJavascript(expr,null);}catch(Exception ignored){} }});
+    }
+    private String appVersionName(){
+        try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}catch(Exception e){return "0";}
+    }
+    private static int[] parseVer(String v){
+        if(v==null)return new int[]{0};
+        v=v.trim(); if(v.startsWith("v")||v.startsWith("V"))v=v.substring(1);
+        String[] p=v.split("[^0-9]+"); java.util.ArrayList<Integer> out=new java.util.ArrayList<Integer>();
+        for(String x:p){ if(!x.isEmpty()){try{out.add(Integer.parseInt(x));}catch(Exception ignored){}} }
+        int[] r=new int[Math.max(1,out.size())]; for(int i=0;i<out.size();i++)r[i]=out.get(i); return r;
+    }
+    private static boolean isNewer(String remote,String local){
+        int[] a=parseVer(remote),b=parseVer(local); int n=Math.max(a.length,b.length);
+        for(int i=0;i<n;i++){int x=i<a.length?a[i]:0,y=i<b.length?b[i]:0; if(x!=y)return x>y;} return false;
+    }
+    private static String readAll(InputStream in) throws Exception{
+        ByteArrayOutputStream o=new ByteArrayOutputStream(); byte[] buf=new byte[8192]; int n;
+        while((n=in.read(buf))>0)o.write(buf,0,n); return o.toString("UTF-8");
+    }
+    private void launchInstaller(){
+        try{
+            Intent i=new Intent(Intent.ACTION_VIEW);
+            i.setDataAndType(UpdateFileProvider.updateUri(),"application/vnd.android.package-archive");
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(i);
+        }catch(Exception e){ jsCall("window.__updateError&&__updateError('install')"); }
+    }
     /** Stable launcher icon aliases. NEVER remove/rename these. */
     private static final String[] ICON_ALIASES = {
         "IconDefault", "IconAccentBlue", "IconAccentIndigo", "IconAccentPurple",
@@ -274,6 +321,63 @@ public class MainActivity extends Activity {
             });
         }
 
+        @JavascriptInterface public String getVersionName(){ return appVersionName(); }
+        @JavascriptInterface public void checkForUpdate(final boolean manual){
+            if(updateBusy)return; updateBusy=true;
+            new Thread(new Runnable(){@Override public void run(){
+                JSONObject out=new JSONObject();
+                try{
+                    out.put("manual",manual); out.put("current",appVersionName());
+                    HttpURLConnection c=(HttpURLConnection)new URL("https://api.github.com/repos/bazzzzyy/imposter/releases/latest").openConnection();
+                    c.setConnectTimeout(8000); c.setReadTimeout(8000);
+                    c.setRequestProperty("Accept","application/vnd.github+json");
+                    c.setRequestProperty("User-Agent","Imposter-Android");
+                    int code=c.getResponseCode();
+                    if(code!=200)throw new IOException("HTTP "+code);
+                    JSONObject rel=new JSONObject(readAll(c.getInputStream()));
+                    String tag=rel.optString("tag_name",""); String ver=tag.replaceFirst("^[vV]","");
+                    out.put("version",ver); out.put("notes",rel.optString("body",""));
+                    out.put("newer",isNewer(ver,appVersionName()));
+                    JSONArray assets=rel.optJSONArray("assets"); String url="";
+                    if(assets!=null)for(int i=0;i<assets.length();i++){JSONObject a=assets.getJSONObject(i);
+                        String name=a.optString("name","").toLowerCase();
+                        if(name.endsWith(".apk")){url=a.optString("browser_download_url","");break;}}
+                    out.put("url",url);
+                }catch(Exception e){ try{out.put("error",String.valueOf(e.getMessage()));out.put("manual",manual);}catch(Exception ignored){} }
+                updateBusy=false;
+                jsCall("window.__updateResult&&__updateResult("+JSONObject.quote(out.toString())+")");
+            }}).start();
+        }
+        @JavascriptInterface public void downloadUpdate(final String url){
+            if(url==null||!url.startsWith("https://")){jsCall("window.__updateError&&__updateError('url')");return;}
+            new Thread(new Runnable(){@Override public void run(){
+                try{
+                    HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();
+                    c.setConnectTimeout(10000); c.setReadTimeout(30000);
+                    c.setRequestProperty("User-Agent","Imposter-Android");
+                    c.setInstanceFollowRedirects(true);
+                    int code=c.getResponseCode(); if(code<200||code>=300)throw new IOException("HTTP "+code);
+                    long total=c.getContentLengthLong();
+                    File f=UpdateFileProvider.updateFile(MainActivity.this);
+                    f.getParentFile().mkdirs();
+                    InputStream in=c.getInputStream(); OutputStream o=new FileOutputStream(f);
+                    byte[] buf=new byte[16384]; int n; long done=0; int last=-1;
+                    while((n=in.read(buf))>0){o.write(buf,0,n);done+=n;
+                        if(total>0){int pct=(int)(done*100/total); if(pct!=last){last=pct;jsCall("window.__updateProgress&&__updateProgress("+pct+")");}}}
+                    o.close(); in.close();
+                    jsCall("window.__updateProgress&&__updateProgress(100)");
+                    runOnUiThread(new Runnable(){@Override public void run(){
+                        if(canInstallPackages()){launchInstaller();}
+                        else{
+                            pendingInstall=true;
+                            jsCall("window.__updateNeedsPermission&&__updateNeedsPermission()");
+                            try{Intent i=new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getPackageName()));
+                                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); startActivity(i);}catch(Exception ignored){}
+                        }
+                    }});
+                }catch(Exception e){ jsCall("window.__updateError&&__updateError('download')"); }
+            }}).start();
+        }
         @JavascriptInterface
         public void haptic(final int ms) {
             runOnUiThread(new Runnable() {

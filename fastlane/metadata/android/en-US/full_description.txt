@@ -12,11 +12,12 @@ Features:
 • Rotation alternates clockwise / anticlockwise each game
 • Custom accent colour and matching launcher icon
 • Light and dark themes
+• In-app updates with What's new, Update or Later
 
 Why I made this
 
-I play this game a lot with my friends, but the other Imposter apps just aren't as good — and they lock half the features behind a paywall. So I made my own: the version I actually wanted to play. It's free, fully offline, no ads, no paywalls. Everything's unlocked for everyone.
+I play this game a lot with my friends, but the other Imposter apps just aren't as good — and they lock half the features behind a paywall. So I made my own: the version I actually wanted to play. It's free, plays fully offline, no ads, no paywalls. Everything's unlocked for everyone.
 
 — Shahbaz
 
-Fully offline: no internet permission, no tracking, no analytics. The only permission is VIBRATE, for haptics.
+Gameplay is fully offline. Internet is used only to check GitHub for app updates and download an update you approve. No tracking, no analytics, no ads.

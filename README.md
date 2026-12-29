@@ -12,7 +12,7 @@ out before they guess the word.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Platform: Android](https://img.shields.io/badge/Platform-Android-3DDC84)
-![Offline](https://img.shields.io/badge/Offline-100%25-blue)
+![Plays offline](https://img.shields.io/badge/Plays-offline-blue)
 ![No tracking](https://img.shields.io/badge/Tracking-none-lightgrey)
 ![No ads](https://img.shields.io/badge/Ads-none-lightgrey)
 
@@ -20,7 +20,7 @@ out before they guess the word.
 
 ## Why I made this
 
-I play this game a lot with my friends, but the other Imposter apps just aren't as good — and they lock half the features behind a paywall. So I made my own: the version I actually wanted to play. It's free, fully offline, no ads, no paywalls. Everything's unlocked for everyone.
+I play this game a lot with my friends, but the other Imposter apps just aren't as good — and they lock half the features behind a paywall. So I made my own: the version I actually wanted to play. It's free, plays fully offline, no ads, no paywalls. Everything's unlocked for everyone.
 
 — Shahbaz
 
@@ -28,15 +28,15 @@ I play this game a lot with my friends, but the other Imposter apps just aren't 
 
 | Setup | Players | Imposters |
 |---|---|---|
-| <img src="docs/screenshots/setup-v478.jpg" width="200" alt="Setup screen, sections collapsed"> | <img src="docs/screenshots/players-v478.jpg" width="200" alt="Players expanded with names"> | <img src="docs/screenshots/imposters-v478.jpg" width="200" alt="Imposters expanded"> |
+| <img src="docs/screenshots/setup-v481.jpg" width="200" alt="Setup screen, sections collapsed"> | <img src="docs/screenshots/players-v481.jpg" width="200" alt="Players expanded with names"> | <img src="docs/screenshots/imposters-v481.jpg" width="200" alt="Imposters expanded"> |
 
 | Topic (1,100 words) | Tap your name | Appearance preview |
 |---|---|---|
-| <img src="docs/screenshots/topic-v478.jpg" width="200" alt="Topic picker grid"> | <img src="docs/screenshots/reveal-v478.jpg" width="200" alt="Tap your name to see your card"> | <img src="docs/screenshots/appearance-v478.jpg" width="200" alt="Appearance settings with live mini preview"> |
+| <img src="docs/screenshots/topic-v481.jpg" width="200" alt="Topic picker grid"> | <img src="docs/screenshots/reveal-v481.jpg" width="200" alt="Tap your name to see your card"> | <img src="docs/screenshots/appearance-v481.jpg" width="200" alt="Appearance settings with live mini preview"> |
 
 | Discuss & rotation | Voting | Game settings |
 |---|---|---|
-| <img src="docs/screenshots/discuss-v478.jpg" width="200" alt="Discuss screen, clockwise rotation"> | <img src="docs/screenshots/voting-v478.jpg" width="200" alt="Tap your name to vote, any order"> | <img src="docs/screenshots/settings-v478.jpg" width="200" alt="Voting and rotation settings"> |
+| <img src="docs/screenshots/discuss-v481.jpg" width="200" alt="Discuss screen, clockwise rotation"> | <img src="docs/screenshots/voting-v481.jpg" width="200" alt="Tap your name to vote, any order"> | <img src="docs/screenshots/settings-v481.jpg" width="200" alt="Voting and rotation settings"> |
 
 ## Features
 
@@ -51,6 +51,7 @@ I play this game a lot with my friends, but the other Imposter apps just aren't 
 | **Drawing mode** | Draw your clue instead of saying it |
 | **Accent colour & icon picker** | Live Appearance preview, accent colour with custom wheel — separate from the launcher icon's own colour and background, light/dark themes |
 | **Haptics & sound** | Native vibration feedback, toggleable in settings |
+| **In-app updates** | Checks GitHub on launch, shows What's new, Update or Later — or check manually in Settings |
 
 ## Install
 
@@ -116,7 +117,7 @@ The whole game is one self-contained page
 wrapped in a small native activity
 ([`MainActivity.java`](app/src/com/shahbaz/imposter/MainActivity.java))
 that provides haptics, edge-to-edge system bars, back-gesture handling,
-and launcher-icon switching.
+launcher-icon switching, and in-app updates.
 
 ```
 app/
@@ -132,10 +133,12 @@ Package: `com.shahbaz.imposter` · minSdk 24 · targetSdk 34
 
 ## Privacy
 
-- **Fully offline.** The app has no internet permission and makes no
-  network requests.
+- **Gameplay is fully offline.** Internet is used only to check GitHub
+  for app updates and download an update you approve.
 - **No tracking, no analytics, no ads, no accounts.**
-- **One permission only:** `VIBRATE`, for haptics.
+- **Permissions:** `VIBRATE` for haptics, `INTERNET` and
+  `ACCESS_NETWORK_STATE` for update checks, and
+  `REQUEST_INSTALL_PACKAGES` to install an approved update.
 - Player names and settings never leave your phone.
 
 ## Support

@@ -36,7 +36,7 @@ mkdir -p build/compiled build/classes build/dex
   build/compiled/res.zip
 
 javac -source 8 -target 8 -bootclasspath "$AJAR" -d build/classes \
-  app/src/com/shahbaz/imposter/MainActivity.java
+  $(find app/src -name "*.java")
 
 "$BT/d8" --lib "$AJAR" --min-api 24 --output build/dex \
   $(find build/classes -name '*.class')

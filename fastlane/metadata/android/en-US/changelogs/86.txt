@@ -1,0 +1,1 @@
+Role cards are now dark with glowing red Imposter / blue Civilian text.
